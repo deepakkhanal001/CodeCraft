@@ -676,25 +676,25 @@ body { font-family: system-ui, sans-serif; padding: 20px; min-height: 100vh; dis
           skills={["Sticky Nav", "Grid", "Gradients", "Media Queries"]}
           html={`<header class="site-header">
   <nav class="nav">
-    <a href="#home" class="logo">Nexora<span>.</span></a>
+    <a href="#demo-home" class="logo">Nexora<span>.</span></a>
     <ul class="nav-links">
-      <li><a href="#home">Home</a></li>
-      <li><a href="#features">Features</a></li>
-      <li><a href="#pricing">Pricing</a></li>
-      <li><a href="#contact">Contact</a></li>
+      <li><a href="#demo-home">Home</a></li>
+      <li><a href="#demo-features">Features</a></li>
+      <li><a href="#demo-pricing">Pricing</a></li>
+      <li><a href="#demo-contact">Contact</a></li>
     </ul>
-    <a href="#pricing" class="btn btn-primary nav-cta">Get Started</a>
+    <a href="#demo-pricing" class="btn btn-primary nav-cta">Get Started</a>
   </nav>
 </header>
 <main>
-  <section class="hero" id="home">
+  <section class="hero" id="demo-home">
     <div class="hero-copy">
       <span class="eyebrow">For small teams</span>
       <h1>Websites that work on <span class="grad">every device</span></h1>
       <p>A simple starting point for a responsive marketing site &mdash; plain HTML &amp; CSS, no frameworks.</p>
       <div class="hero-actions">
-        <a href="#pricing" class="btn btn-primary">Start Free Trial</a>
-        <a href="#features" class="btn btn-ghost">See Features</a>
+        <a href="#demo-pricing" class="btn btn-primary">Start Free Trial</a>
+        <a href="#demo-features" class="btn btn-ghost">See Features</a>
       </div>
     </div>
     <div class="hero-art" aria-hidden="true">
@@ -704,7 +704,7 @@ body { font-family: system-ui, sans-serif; padding: 20px; min-height: 100vh; dis
     </div>
   </section>
 
-  <section class="features" id="features">
+  <section class="features" id="demo-features">
     <h2>Three features, no fluff</h2>
     <p class="section-lead">The basics, done well.</p>
     <div class="feature-grid">
@@ -726,7 +726,7 @@ body { font-family: system-ui, sans-serif; padding: 20px; min-height: 100vh; dis
     </div>
   </section>
 
-  <section class="pricing" id="pricing">
+  <section class="pricing" id="demo-pricing">
     <h2>Simple pricing</h2>
     <p class="section-lead">Start free. Upgrade when you grow.</p>
     <div class="plans">
@@ -738,7 +738,7 @@ body { font-family: system-ui, sans-serif; padding: 20px; min-height: 100vh; dis
           <li>Community support</li>
           <li>Nexora subdomain</li>
         </ul>
-        <a href="#contact" class="btn btn-outline">Choose Starter</a>
+        <a href="#demo-contact" class="btn btn-outline">Choose Starter</a>
       </article>
       <article class="plan featured">
         <span class="badge">Most Popular</span>
@@ -749,7 +749,7 @@ body { font-family: system-ui, sans-serif; padding: 20px; min-height: 100vh; dis
           <li>Priority support</li>
           <li>Custom domains</li>
         </ul>
-        <a href="#contact" class="btn btn-primary">Choose Pro</a>
+        <a href="#demo-contact" class="btn btn-primary">Choose Pro</a>
       </article>
       <article class="plan">
         <h3>Team</h3>
@@ -759,21 +759,21 @@ body { font-family: system-ui, sans-serif; padding: 20px; min-height: 100vh; dis
           <li>Team collaboration</li>
           <li>Analytics dashboard</li>
         </ul>
-        <a href="#contact" class="btn btn-outline">Choose Team</a>
+        <a href="#demo-contact" class="btn btn-outline">Choose Team</a>
       </article>
     </div>
   </section>
 
-  <section class="contact" id="contact">
+  <section class="contact" id="demo-contact">
     <h2>Talk to us</h2>
     <p class="section-lead">Questions? We reply within a day.</p>
     <form class="contact-form">
-      <label for="c-name">Name</label>
-      <input id="c-name" type="text" placeholder="Jane Doe" required>
-      <label for="c-email">Email</label>
-      <input id="c-email" type="email" placeholder="jane@example.com" required>
-      <label for="c-msg">Message</label>
-      <textarea id="c-msg" rows="4" placeholder="Tell us about your project..."></textarea>
+      <label for="demo-c-name">Name</label>
+      <input id="demo-c-name" type="text" placeholder="Jane Doe" required>
+      <label for="demo-c-email">Email</label>
+      <input id="demo-c-email" type="email" placeholder="jane@example.com" required>
+      <label for="demo-c-msg">Message</label>
+      <textarea id="demo-c-msg" rows="4" placeholder="Tell us about your project..."></textarea>
       <button type="submit" class="btn btn-primary">Send Message</button>
     </form>
   </section>

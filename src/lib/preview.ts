@@ -38,7 +38,11 @@ const NAV_GUARD = `(function () {
       goToTop();
       return;
     }
-    if (href.charAt(0) === "#") return;
+    if (href.charAt(0) === "#") {
+      e.preventDefault();
+      if (!scrollToId(href.slice(1))) goToTop();
+      return;
+    }
     e.preventDefault();
     navigateWithinDemo(href);
   }, true);

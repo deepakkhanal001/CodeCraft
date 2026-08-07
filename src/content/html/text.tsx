@@ -112,7 +112,7 @@ p { color: #444; line-height: 1.6; }`}
           html={`<p><strong>Warning:</strong> Do not skip the backup step.</p>
 <p>The water boils at 100&deg;C and H<sub>2</sub>O is its formula.</p>
 <p>E = mc<sup>2</sup> is a famous equation.</p>
-<p>The old price was <del>&#8377;499</del> <ins>&#8377;349</ins>.</p>
+<p>The old price was <del>Rs. 499</del> <ins>Rs. 349</ins>.</p>
 <p>Search for <mark>HTML Master</mark> to find this course.</p>
 <p>The <abbr title="World Health Organization">WHO</abbr> published a report.</p>
 <p>Use the <code>src</code> attribute for image paths.</p>`}
@@ -124,7 +124,7 @@ code { background: #fff7ed; color: #ea580c; padding: 2px 5px; border-radius: 4px
         <TipCard variant="best">
           <ul className="list-disc space-y-1 pl-5">
             <li>Use <InlineCode>&lt;strong&gt;</InlineCode>/<InlineCode>&lt;em&gt;</InlineCode> for meaning; <InlineCode>&lt;b&gt;</InlineCode>/<InlineCode>&lt;i&gt;</InlineCode> only for appearance.</li>
-            <li>Write the rupee sign as <InlineCode>&amp;#8377;</InlineCode> or just paste the character.</li>
+            <li>For symbols that are hard to type, use an entity (like <InlineCode>&amp;copy;</InlineCode> for ©).</li>
             <li>Give <InlineCode>&lt;abbr&gt;</InlineCode> a <InlineCode>title</InlineCode> attribute.</li>
           </ul>
         </TipCard>
@@ -183,9 +183,9 @@ code { background: #fff7ed; color: #ea580c; padding: 2px 5px; border-radius: 4px
 <p>As the saying goes: <q>practice makes perfect</q>.</p>
 
 <address>
-  Deepak<br>
-  Chennai, India<br>
-  <a href="mailto:deepak@example.com">deepak@example.com</a>
+  Jane Doe<br>
+  Kathmandu, Nepal<br>
+  <a href="mailto:jane@example.com">jane@example.com</a>
 </address>`}
           css={`body { font-family: system-ui, sans-serif; max-width: 32rem; margin: 1.5rem auto; padding: 0 1rem; }
 blockquote { border-left: 4px solid #f97316; margin: 0 0 1rem; padding: 0.5rem 1rem; background: #fff7ed; border-radius: 0 8px 8px 0; }

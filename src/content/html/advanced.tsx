@@ -128,7 +128,7 @@ iframe { display: block; margin-bottom: 14px; border-radius: 10px; max-width: 10
               [<b>Greater than</b>, <InlineCode>&amp;gt;</InlineCode>, ">"],
               [<b>Non-breaking space</b>, <InlineCode>&amp;nbsp;</InlineCode>, "a space that never breaks"],
               [<b>Copyright</b>, <InlineCode>&amp;copy;</InlineCode>, "©"],
-              [<b>Rupee</b>, <InlineCode>&amp;#8377;</InlineCode>, "₹"],
+              [<b>Euro</b>, <InlineCode>&amp;euro;</InlineCode>, "€"],
               [<b>Em dash</b>, <InlineCode>&amp;mdash;</InlineCode>, "—"],
               [<b>Middle dot</b>, <InlineCode>&amp;middot;</InlineCode>, "·"],
               [<b>Degree</b>, <InlineCode>&amp;deg;</InlineCode>, "°"],
@@ -140,7 +140,7 @@ iframe { display: block; margin-bottom: 14px; border-radius: 10px; max-width: 10
           index={18}
           title="Entities in real text"
           html={`<p>Use &amp;lt; and &amp;gt; to display tags like &lt;p&gt; in code.</p>
-<p>Price: &#8377;499 &middot; Old price: &lt;s&gt;&#8377;599&lt;/s&gt;</p>
+<p>Price: Rs. 499 &middot; Old price: &lt;s&gt;Rs. 599&lt;/s&gt;</p>
 <p>The symbol &amp; in a filename must be escaped as &amp;amp;.</p>
 <p>&copy; 2026 CSS Master &mdash; Learn HTML &amp; CSS.</p>`}
           css={`body { font-family: system-ui, sans-serif; max-width: 30rem; margin: 1.5rem auto; padding: 0 1rem; }

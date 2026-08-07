@@ -1,4 +1,4 @@
-import { Sparkles } from "lucide-react";
+import { FolderKanban } from "lucide-react";
 import { CodeBlock } from "@/components/ui/CodeBlock";
 
 export function DeveloperProject({
@@ -21,8 +21,8 @@ export function DeveloperProject({
       <div className="border-b border-[var(--border)] bg-[var(--surface2)] p-5">
         <div className="flex items-center gap-2">
           <span className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--primary)] px-2.5 py-1 text-[10px] font-black uppercase tracking-wider text-white">
-            <Sparkles size={11} />
-            Built by the Developer
+            <FolderKanban size={11} />
+            Showcase Project
           </span>
           <span className="rounded-lg bg-[var(--surface)] px-2 py-1 text-[10px] font-black uppercase tracking-wider text-[var(--muted2)]">
             Project {num}
@@ -46,7 +46,13 @@ export function DeveloperProject({
       </div>
 
       <div className="p-5">
-        <CodeBlock html={html} css={css} title={title} index={num} />
+        <CodeBlock
+          html={html}
+          css={css}
+          title={title}
+          index={num}
+          previewHeight="h-[460px]"
+        />
       </div>
     </div>
   );

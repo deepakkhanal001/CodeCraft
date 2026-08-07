@@ -19,9 +19,9 @@ export function GettingStartedContent() {
         <LessonTag module="Getting Started" num={1} />
         <LessonHeading chapter="01" title="Introduction to CSS" />
         <LessonLead>
-          CSS (Cascading Style Sheets) is the language that makes the web
-          beautiful. HTML builds the skeleton of a page; CSS gives it skin,
-          muscles and style.
+          CSS (Cascading Style Sheets) is the language that controls how a web
+          page looks. HTML builds the structure of a page; CSS handles colors,
+          fonts, spacing, and layout.
         </LessonLead>
 
         <div className="grid gap-4 sm:grid-cols-3">

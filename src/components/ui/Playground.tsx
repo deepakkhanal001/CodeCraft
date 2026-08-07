@@ -2,6 +2,8 @@
 
 import { useCallback, useState } from "react";
 import { Play } from "lucide-react";
+import { buildPreviewDocument } from "@/lib/preview";
+import { PreviewFrame } from "@/components/ui/PreviewFrame";
 
 export type PlaygroundPreset = {
   name: string;
@@ -9,9 +11,6 @@ export type PlaygroundPreset = {
   css?: string;
   js?: string;
 };
-
-const RESET_CSS =
-  "*{box-sizing:border-box;margin:0;padding:0}body{font-family:system-ui,sans-serif;padding:20px;line-height:1.6;color:#333}";
 
 const TABS = [
   { id: "html", label: "HTML" },
@@ -25,7 +24,12 @@ const editorClass =
   "scrollbar-thin w-full min-h-[200px] resize-y border-none bg-transparent p-4 font-mono text-[13px] leading-7 text-[var(--code-text)] caret-[var(--primary)] focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--primary)]";
 
 function buildSrc(html: string, css: string, js: string): string {
-  return `<!DOCTYPE html><html><head><style>${RESET_CSS}${css}</style></head><body>${html}<script>${js}<\/script></body></html>`;
+  return buildPreviewDocument({
+    html,
+    css,
+    js,
+    title: "Playground",
+  });
 }
 
 export function Playground({
@@ -171,11 +175,11 @@ export function Playground({
             Ctrl/&#8984; + Enter to run
           </span>
         </div>
-        <iframe
+        <PreviewFrame
           srcDoc={previewSrc}
-          className="h-[320px] w-full border-none bg-white"
-          sandbox="allow-scripts"
-          title="Playground Live Preview"
+          title="Playground"
+          url="https://codecraft.playground/"
+          iframeClassName="h-[320px]"
         />
       </div>
     </div>

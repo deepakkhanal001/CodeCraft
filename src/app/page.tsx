@@ -85,7 +85,7 @@ export default function HomePage() {
       <main id="main-content" className="pt-16 lg:pl-[280px]">
         {/* Hero */}
         <section className="relative overflow-hidden border-b border-[var(--border)] bg-[var(--surface)]">
-          <div className="mx-auto grid max-w-[var(--content-narrow)] animate-fade-in items-center gap-12 px-6 py-16 sm:py-20 lg:grid-cols-[1.05fr_0.95fr] lg:py-24">
+          <div className="mx-auto grid max-w-[var(--content-narrow)] animate-fade-in items-center gap-12 px-6 py-12 sm:py-16 lg:grid-cols-[1.05fr_0.95fr] lg:py-20">
             <div className="text-center lg:text-left">
               <span className="mb-5 inline-flex items-center gap-2 rounded-full border border-[var(--primary)]/20 bg-[var(--primary-soft)] px-4 py-1.5 text-xs font-bold uppercase tracking-[0.1em] text-[var(--primary)]">
                 HTML + CSS &middot; Level 0 to Intermediate &middot; 100% Free
@@ -100,9 +100,9 @@ export default function HomePage() {
               </h1>
 
               <p className="mx-auto mb-10 max-w-[55ch] text-balance text-lg leading-relaxed text-[var(--text)]/75 lg:mx-0">
-                Two complete, interactive courses — HTML and CSS — designed for
-                students. Every concept is explained, demonstrated live, and
-                tested with real exercises.
+                Two free courses for absolute beginners. Every topic gets a
+                short explanation, a live example you can run, and a practice
+                task.
               </p>
 
               <div className="mb-10 flex flex-wrap items-center justify-center gap-3 lg:justify-start">
@@ -154,8 +154,8 @@ export default function HomePage() {
 
         {/* HTML Module Cards */}
         <section className="border-t border-[var(--border)] bg-[var(--surface2)]/50">
-          <div className="mx-auto max-w-[var(--content-narrow)] px-6 py-16 sm:py-20">
-            <div className="mb-10 text-center sm:text-left">
+          <div className="mx-auto max-w-[var(--content-narrow)] px-6 py-12 sm:py-16">
+            <div className="mb-8 text-center sm:text-left">
               <span className="mb-2 inline-block text-xs font-bold uppercase tracking-[0.12em] text-[var(--primary)]">
                 Start Here
               </span>
@@ -183,7 +183,7 @@ export default function HomePage() {
               ))}
             </div>
 
-            <div className="mt-12 flex flex-wrap items-center justify-center gap-3">
+            <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
               <Link href="/html/html-basics" className="btn btn-primary btn-lg">
                 Start the HTML Course
                 <ArrowRight size={16} />
@@ -193,8 +193,8 @@ export default function HomePage() {
         </section>
 
         {/* CSS Module Cards */}
-        <section className="mx-auto max-w-[var(--content-narrow)] px-6 py-16 sm:py-20">
-          <div className="mb-10 text-center sm:text-left">
+        <section className="mx-auto max-w-[var(--content-narrow)] px-6 py-12 sm:py-16">
+          <div className="mb-8 text-center sm:text-left">
             <span className="mb-2 inline-block text-xs font-bold uppercase tracking-[0.12em] text-[var(--primary)]">
               Curriculum
             </span>

@@ -60,8 +60,8 @@ export function ComponentsContent() {
         <LessonTag module="Components" num={5} />
         <LessonHeading chapter="16" title="Tables" />
         <LessonLead>
-          Tables organize tabular data. CSS transforms raw HTML tables into
-          beautiful, readable data displays.
+          Tables organize tabular data. With a little CSS you can turn a plain
+          HTML table into something clean and easy to scan.
         </LessonLead>
 
         <SectionCard title="Table Properties" icon="📊" iconBg="bg-[var(--primary-soft)]">

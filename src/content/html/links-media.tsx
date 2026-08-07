@@ -43,7 +43,7 @@ export function HtmlLinksMediaContent() {
               [<InlineCode>/pages/contact.html</InlineCode>, "Absolute path from the site root"],
               [<InlineCode>https://example.com</InlineCode>, "Full external URL"],
               [<InlineCode>mailto:hi@site.com</InlineCode>, "Opens the email app"],
-              [<InlineCode>tel:+911234567890</InlineCode>, "Opens the dialer on phones"],
+              [<InlineCode>tel:+9779812345678</InlineCode>, "Opens the dialer on phones"],
               [<InlineCode>#section</InlineCode>, "In-page anchor jump"],
               [<InlineCode>javascript:void(0)</InlineCode>, "Placeholder — avoid on real links"],
             ]}

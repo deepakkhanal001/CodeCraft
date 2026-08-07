@@ -6,10 +6,10 @@ const linkClass =
 
 export function Footer() {
   return (
-    <footer className="relative mt-16">
+    <footer className="relative mt-12">
       <div className="h-px bg-[var(--border)]" />
 
-      <div className="bg-[var(--surface)] px-6 py-16">
+      <div className="bg-[var(--surface)] px-6 py-12">
         <div className="mx-auto max-w-[var(--content-max)]">
           <div className="grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-5">
             <div className="sm:col-span-2 lg:col-span-1">
@@ -22,8 +22,8 @@ export function Footer() {
                 </span>
               </div>
               <p className="max-w-xs text-[13px] leading-relaxed text-[var(--muted)]">
-                A complete, interactive web course covering HTML and CSS from
-                zero to hero. Free and open for all learners.
+                A free, interactive HTML &amp; CSS course for beginners. Read
+                the lessons, run the examples, and build the projects.
               </p>
             </div>
 
@@ -146,11 +146,14 @@ export function Footer() {
               <Code2 size={12} className="text-[var(--primary)]" />
               Next.js
               <span className="mx-1 text-[var(--border)]">&middot;</span>
-              CodeCraft &copy; 2026 <span className="font-bold text-[var(--text)]">@deepak2026</span>
+              <span className="font-bold text-[var(--text)]">
+                Deepak Khanal
+              </span>
+              &middot; Birtamode, Jhapa, Nepal
             </p>
             <p className="flex items-center gap-1.5 text-xs text-[var(--muted2)]">
               Made with <Heart size={11} className="text-[var(--danger)]" /> for
-              students, by students.
+              students, by a student.
             </p>
           </div>
         </div>

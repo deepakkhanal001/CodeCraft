@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Check, Copy, Eye, EyeOff } from "lucide-react";
 import { highlightCss, highlightHtml } from "@/lib/highlight";
+import { PreviewFrame } from "@/components/ui/PreviewFrame";
 
 const PLACEHOLDER = "/* No separate CSS needed for inline styles. */";
 
@@ -11,11 +12,13 @@ export function CodeBlock({
   css,
   title,
   index,
+  previewHeight = "h-52",
 }: {
   html: string;
   css?: string;
   title: string;
   index: number;
+  previewHeight?: string;
 }) {
   const [showCode, setShowCode] = useState(true);
   const [copied, setCopied] = useState(false);
@@ -28,8 +31,6 @@ export function CodeBlock({
   const displayCss = css?.replace(/\n$/, "") ?? "";
   const htmlLineCount = displayHtml.split("\n").length;
   const cssLineCount = displayCss ? displayCss.split("\n").length : 0;
-
-  const fullSrc = `<!DOCTYPE html><html><head><style>*{box-sizing:border-box;margin:0;padding:0}body{font-family:system-ui,sans-serif;padding:20px;line-height:1.5}${css ?? ""}</style></head><body>${html}</body></html>`;
 
   useEffect(() => {
     return () => {
@@ -158,12 +159,11 @@ export function CodeBlock({
             Live Output
           </span>
         </div>
-        <iframe
-          srcDoc={fullSrc}
-          className="block h-52 w-full border-none bg-white"
-          loading="lazy"
+        <PreviewFrame
+          html={html}
+          css={css ?? ""}
           title={title}
-          sandbox="allow-scripts"
+          iframeClassName={previewHeight}
         />
       </div>
     </div>

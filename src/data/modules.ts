@@ -105,7 +105,7 @@ export const modules: Module[] = [
     slug: "effects",
     title: "Effects",
     num: 6,
-    description: "Add transforms, transitions, and animations to bring your UI to life.",
+    description: "Use transforms, transitions, and animations to add subtle motion to your pages.",
     icon: "✨",
     lessons: [
       { id: "transform", num: 19, title: "Transform", chapter: "19" },

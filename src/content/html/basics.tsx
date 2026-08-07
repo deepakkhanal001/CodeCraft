@@ -160,14 +160,14 @@ p { color: #444; }`}
   </head>
   <body>
     <header>
-      <h1>Deepak</h1>
+      <h1>Jane Doe</h1>
       <p>Frontend Student</p>
     </header>
     <main>
       <p>Welcome to my portfolio.</p>
     </main>
     <footer>
-      <p>&copy; 2026 Deepak</p>
+      <p>&copy; 2026 Jane Doe</p>
     </footer>
   </body>
 </html>`}

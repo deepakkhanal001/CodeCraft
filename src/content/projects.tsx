@@ -114,7 +114,7 @@ export function ProjectsContent() {
           { name: "Responsive Navbar", desc: "Build a mobile-friendly navigation bar with hamburger menu using only CSS.", skills: ["Flexbox", "Media Queries", "Checkbox Hack", "Transitions"] },
           { name: "Pricing Card", desc: "Create a pricing card with hover effects, gradient borders, and badge.", skills: ["Gradients", "Transform", "Position", "Box Shadow"] },
           { name: "Image Gallery Grid", desc: "Build a responsive image gallery that adapts from 1 to 3 columns.", skills: ["Grid", "object-fit", "aspect-ratio", "gap"] },
-          { name: "Login Form", desc: "Design a beautiful login form with validation states and animations.", skills: ["Forms", "Pseudo-classes", "Transitions", "Focus Styles"] },
+          { name: "Login Form", desc: "Design a login form with validation states and focus styles.", skills: ["Forms", "Pseudo-classes", "Transitions", "Focus Styles"] },
           { name: "Animated Loading Screen", desc: "Create a loading spinner and progress bar using only CSS animations.", skills: ["@keyframes", "animation", "transform", "SVG"] },
           { name: "Blog Layout", desc: "Build a complete blog page with sidebar, typography, and responsive design.", skills: ["Grid", "Typography", "Media Queries", "Spacing"] },
           { name: "Dashboard Cards", desc: "Create a stat dashboard with charts, icons, and responsive grid.", skills: ["Grid", "Flexbox", "Variables", "Gradients"] },
@@ -491,8 +491,8 @@ button:hover { filter: brightness(1.1); transform: scale(1.02); }`,
 </header>
 <section class="hero">
   <div class="hero-text">
-    <h1>Build beautiful websites</h1>
-    <p>Learn modern HTML &amp; CSS and ship responsive pages in days, not months.</p>
+    <h1>Build websites that work everywhere</h1>
+    <p>Learn modern HTML &amp; CSS and make pages that look good on any screen.</p>
     <button>Start Learning</button>
   </div>
   <div class="hero-art">
@@ -557,7 +557,7 @@ button { padding: 12px 26px; border: none; border-radius: 10px; background: line
           description="A complete one-page portfolio with a sticky nav, hero section, projects grid, and footer. Fully responsive with a single media query."
           skills={["Grid", "Flexbox", "Media Queries", "Typography"]}
           html={`<nav class="nav" id="top">
-  <span class="logo">DP<span>.</span></span>
+  <span class="logo">DK<span>.</span></span>
   <ul>
     <li><a href="#top">Home</a></li>
     <li><a href="#about">About</a></li>
@@ -567,8 +567,8 @@ button { padding: 12px 26px; border: none; border-radius: 10px; background: line
 </nav>
 <section class="hero" id="about">
   <div class="hero-text">
-    <h1>Hi, I'm Deepak</h1>
-    <p>I design and build clean, accessible web experiences with HTML &amp; CSS.</p>
+    <h1>Hi, I'm Deepak Khanal</h1>
+    <p>I build clean, accessible web pages with HTML &amp; CSS. Based in Birtamode, Jhapa, Nepal.</p>
     <a class="cta" href="#projects">View My Work</a>
   </div>
   <img src="https://picsum.photos/seed/portrait/320/360" alt="Developer portrait">
@@ -581,7 +581,7 @@ button { padding: 12px 26px; border: none; border-radius: 10px; background: line
     <div class="card"><img src="https://picsum.photos/seed/three/400/240" alt="Dashboard"><h3>Dashboard</h3></div>
   </div>
 </section>
-<footer id="contact">&copy; 2026 Deepak. Built with HTML &amp; CSS.</footer>`}
+<footer id="contact">&copy; 2026 Deepak Khanal. Built with HTML &amp; CSS.</footer>`}
           css={`* { box-sizing: border-box; margin: 0; padding: 0; }
 body { font-family: system-ui, sans-serif; color: #1f2937; background: #fff; }
 .nav { display: flex; align-items: center; justify-content: space-between; padding: 16px 6%; border-bottom: 1px solid #eee; }
@@ -665,13 +665,631 @@ body { font-family: system-ui, sans-serif; padding: 20px; min-height: 100vh; dis
 .ring-visual span { width: 60px; height: 60px; border-radius: 50%; display: grid; place-items: center; background: #0f172a; }
 @media (max-width: 560px) {
   .dashboard { grid-template-columns: 1fr; }
-  .chart { grid-column: span 1; }
+          .chart { grid-column: span 1; }
+        }`}
+        />
+
+        <DeveloperProject
+          num={3}
+          title="Landing Page"
+          description="A complete SaaS landing page with a sticky nav, hero with gradient headline, feature cards, a highlighted pricing table, and a contact form. Every link navigates inside the demo."
+          skills={["Sticky Nav", "Grid", "Gradients", "Media Queries"]}
+          html={`<header class="site-header">
+  <nav class="nav">
+    <a href="#home" class="logo">Nexora<span>.</span></a>
+    <ul class="nav-links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#features">Features</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a href="#pricing" class="btn btn-primary nav-cta">Get Started</a>
+  </nav>
+</header>
+<main>
+  <section class="hero" id="home">
+    <div class="hero-copy">
+      <span class="eyebrow">For small teams</span>
+      <h1>Websites that work on <span class="grad">every device</span></h1>
+      <p>A simple starting point for a responsive marketing site &mdash; plain HTML &amp; CSS, no frameworks.</p>
+      <div class="hero-actions">
+        <a href="#pricing" class="btn btn-primary">Start Free Trial</a>
+        <a href="#features" class="btn btn-ghost">See Features</a>
+      </div>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <div class="tile tile-1"></div>
+      <div class="tile tile-2"></div>
+      <div class="tile tile-3"></div>
+    </div>
+  </section>
+
+  <section class="features" id="features">
+    <h2>Three features, no fluff</h2>
+    <p class="section-lead">The basics, done well.</p>
+    <div class="feature-grid">
+      <article class="feature">
+        <span class="icon">&#9889;</span>
+        <h3>Fast</h3>
+        <p>One stylesheet keeps the page small and quick to load.</p>
+      </article>
+      <article class="feature">
+        <span class="icon">&#128737;</span>
+        <h3>Safe defaults</h3>
+        <p>Plain HTML and CSS with no third-party scripts.</p>
+      </article>
+      <article class="feature">
+        <span class="icon">&#127912;</span>
+        <h3>Full control</h3>
+        <p>No framework, no lock-in &mdash; just the CSS you write.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="pricing" id="pricing">
+    <h2>Simple pricing</h2>
+    <p class="section-lead">Start free. Upgrade when you grow.</p>
+    <div class="plans">
+      <article class="plan">
+        <h3>Starter</h3>
+        <p class="price">$0<span>/mo</span></p>
+        <ul>
+          <li>1 website</li>
+          <li>Community support</li>
+          <li>Nexora subdomain</li>
+        </ul>
+        <a href="#contact" class="btn btn-outline">Choose Starter</a>
+      </article>
+      <article class="plan featured">
+        <span class="badge">Most Popular</span>
+        <h3>Pro</h3>
+        <p class="price">$19<span>/mo</span></p>
+        <ul>
+          <li>Unlimited websites</li>
+          <li>Priority support</li>
+          <li>Custom domains</li>
+        </ul>
+        <a href="#contact" class="btn btn-primary">Choose Pro</a>
+      </article>
+      <article class="plan">
+        <h3>Team</h3>
+        <p class="price">$49<span>/mo</span></p>
+        <ul>
+          <li>Everything in Pro</li>
+          <li>Team collaboration</li>
+          <li>Analytics dashboard</li>
+        </ul>
+        <a href="#contact" class="btn btn-outline">Choose Team</a>
+      </article>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <h2>Talk to us</h2>
+    <p class="section-lead">Questions? We reply within a day.</p>
+    <form class="contact-form">
+      <label for="c-name">Name</label>
+      <input id="c-name" type="text" placeholder="Jane Doe" required>
+      <label for="c-email">Email</label>
+      <input id="c-email" type="email" placeholder="jane@example.com" required>
+      <label for="c-msg">Message</label>
+      <textarea id="c-msg" rows="4" placeholder="Tell us about your project..."></textarea>
+      <button type="submit" class="btn btn-primary">Send Message</button>
+    </form>
+  </section>
+</main>
+<footer class="site-footer">
+  <p>&copy; 2026 Nexora. Landing page demo built with HTML &amp; CSS.</p>
+</footer>`}
+          css={`* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: system-ui, sans-serif; color: #0f172a; background: #f8fafc; }
+.site-header { position: sticky; top: 0; z-index: 10; background: rgba(255,255,255,.92); backdrop-filter: blur(8px); border-bottom: 1px solid #e2e8f0; }
+.nav { max-width: 1080px; margin: 0 auto; display: flex; align-items: center; gap: 24px; padding: 16px 24px; }
+.logo { font-size: 1.25rem; font-weight: 900; color: #0f172a; text-decoration: none; }
+.logo span { color: #6366f1; }
+.nav-links { list-style: none; display: flex; gap: 22px; margin: 0 auto; }
+.nav-links a { color: #475569; text-decoration: none; font-weight: 600; font-size: .9rem; }
+.nav-links a:hover { color: #4f46e5; }
+.btn { display: inline-block; padding: 11px 22px; border-radius: 10px; font-weight: 700; font-size: .9rem; text-decoration: none; border: 2px solid transparent; cursor: pointer; transition: transform .15s, box-shadow .15s, background .2s; }
+.btn:hover { transform: translateY(-2px); }
+.btn-primary { background: linear-gradient(135deg, #6366f1, #8b5cf6); color: #fff; box-shadow: 0 6px 18px rgba(99,102,241,.35); }
+.btn-primary:hover { box-shadow: 0 10px 24px rgba(99,102,241,.45); }
+.btn-outline { border-color: #c7d2fe; color: #4f46e5; background: #fff; }
+.btn-outline:hover { background: #eef2ff; }
+.btn-ghost { color: #475569; }
+.btn-ghost:hover { background: #f1f5f9; color: #0f172a; }
+.nav-cta { padding: 8px 16px; font-size: .8rem; }
+main section { scroll-margin-top: 72px; }
+.hero { max-width: 1080px; margin: 0 auto; padding: 72px 24px; display: grid; grid-template-columns: 1.1fr .9fr; gap: 40px; align-items: center; }
+.eyebrow { display: inline-block; font-size: .75rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #6366f1; background: #eef2ff; padding: 6px 14px; border-radius: 999px; }
+.hero h1 { font-size: clamp(2rem, 4.5vw, 3.2rem); line-height: 1.1; margin: 16px 0 14px; }
+.grad { background: linear-gradient(90deg, #6366f1, #a855f7); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.hero p { color: #64748b; max-width: 46ch; line-height: 1.7; margin-bottom: 26px; }
+.hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+.hero-art { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.tile { height: 130px; border-radius: 18px; box-shadow: 0 18px 40px rgba(15,23,42,.14); }
+.tile-1 { background: linear-gradient(135deg, #6366f1, #4338ca); }
+.tile-2 { background: linear-gradient(135deg, #38bdf8, #6366f1); margin-top: 24px; }
+.tile-3 { background: linear-gradient(135deg, #f472b6, #a855f7); }
+.features { background: #fff; border-top: 1px solid #e2e8f0; border-bottom: 1px solid #e2e8f0; padding: 64px 24px; }
+.features, .pricing, .contact { text-align: center; }
+h2 { font-size: clamp(1.5rem, 3vw, 2rem); }
+.section-lead { color: #64748b; margin: 8px 0 32px; }
+.feature-grid { max-width: 1080px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.feature { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 16px; padding: 26px; text-align: left; transition: transform .2s, box-shadow .2s; }
+.feature:hover { transform: translateY(-4px); box-shadow: 0 14px 30px rgba(15,23,42,.08); }
+.icon { font-size: 1.6rem; }
+.feature h3 { margin: 10px 0 6px; }
+.feature p { color: #64748b; font-size: .9rem; line-height: 1.6; }
+.pricing { padding: 64px 24px; }
+.plans { max-width: 1080px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; align-items: stretch; }
+.plan { position: relative; background: #fff; border: 1px solid #e2e8f0; border-radius: 18px; padding: 30px 26px; display: flex; flex-direction: column; }
+.plan.featured { border-color: #6366f1; box-shadow: 0 18px 40px rgba(99,102,241,.18); transform: scale(1.03); }
+.badge { position: absolute; top: -13px; left: 50%; transform: translateX(-50%); background: linear-gradient(135deg, #6366f1, #8b5cf6); color: #fff; font-size: .7rem; font-weight: 800; padding: 6px 14px; border-radius: 999px; white-space: nowrap; }
+.price { font-size: 2.4rem; font-weight: 900; margin: 10px 0 6px; }
+.price span { font-size: .9rem; font-weight: 600; color: #94a3b8; }
+.plan ul { list-style: none; margin: 14px 0 24px; text-align: left; }
+.plan li { padding: 6px 0 6px 26px; position: relative; color: #475569; font-size: .9rem; }
+.plan li::before { content: "\\2713"; position: absolute; left: 0; color: #10b981; font-weight: 800; }
+.plan .btn { margin-top: auto; }
+.contact { background: #fff; border-top: 1px solid #e2e8f0; padding: 64px 24px; }
+.contact-form { max-width: 460px; margin: 0 auto; text-align: left; display: grid; gap: 14px; }
+.contact-form label { font-weight: 700; font-size: .85rem; }
+.contact-form input, .contact-form textarea { padding: 12px 14px; border: 2px solid #e2e8f0; border-radius: 10px; font-size: .95rem; font-family: inherit; width: 100%; }
+.contact-form input:focus, .contact-form textarea:focus { outline: none; border-color: #6366f1; box-shadow: 0 0 0 3px #eef2ff; }
+.contact-form textarea { resize: vertical; }
+.site-footer { padding: 22px 24px; text-align: center; color: #94a3b8; font-size: .85rem; }
+@media (max-width: 760px) {
+  .hero { grid-template-columns: 1fr; padding: 48px 24px; text-align: center; }
+  .hero p { margin-inline: auto; }
+  .hero-actions { justify-content: center; }
+  .feature-grid { grid-template-columns: 1fr; }
+  .plans { grid-template-columns: 1fr; }
+  .plan.featured { transform: none; }
+  .nav-links { gap: 14px; }
+  .nav-cta { display: none; }
+}`}
+        />
+
+        <DeveloperProject
+          num={4}
+          title="Product Card"
+          description="A mini storefront with a featured strip and a responsive grid of product cards. Each card has an image, rating, price, and an Add to Cart button that toggles to 'Added' using only CSS."
+          skills={["Card Layout", "Checkbox Hack", "object-fit", "Auto-fill Grid"]}
+          html={`<header class="site-header">
+  <nav class="nav">
+    <a href="#top" class="brand">Trendly<span>.</span></a>
+    <ul>
+      <li><a href="#top">Home</a></li>
+      <li><a href="#shop">Shop</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+<main id="top">
+  <section class="strip">
+    <h1>Fresh drops, every week</h1>
+    <p>Hand-picked products with free shipping on orders over $50.</p>
+  </section>
+
+  <section class="shop" id="shop">
+    <h2>Best Sellers</h2>
+    <div class="grid">
+      <article class="card">
+        <div class="thumb">
+          <img src="https://picsum.photos/seed/headset/400/260" alt="Wireless headphones">
+          <span class="tag">Hot</span>
+        </div>
+        <div class="info">
+          <h3>Wireless Headphones</h3>
+          <div class="rating"><span class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span> <span>4.9</span></div>
+          <p>Deep bass, 30-hour battery and active noise cancelling.</p>
+          <div class="buy">
+            <span class="price">$89.00</span>
+            <input type="checkbox" id="cart-1" class="cart-toggle">
+            <label for="cart-1" class="btn add" aria-label="Add wireless headphones to cart"></label>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="thumb">
+          <img src="https://picsum.photos/seed/watch/400/260" alt="Smartwatch">
+          <span class="tag">New</span>
+        </div>
+        <div class="info">
+          <h3>Smartwatch Pro</h3>
+          <div class="rating"><span class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9734;</span> <span>4.6</span></div>
+          <p>Heart-rate tracking, GPS and a 7-day battery life.</p>
+          <div class="buy">
+            <span class="price">$199.00</span>
+            <input type="checkbox" id="cart-2" class="cart-toggle">
+            <label for="cart-2" class="btn add" aria-label="Add smartwatch to cart"></label>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="thumb">
+          <img src="https://picsum.photos/seed/sneaker/400/260" alt="Running sneakers">
+          <span class="tag">Sale</span>
+        </div>
+        <div class="info">
+          <h3>Flex Runner</h3>
+          <div class="rating"><span class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span> <span>4.8</span></div>
+          <p>Lightweight knit upper with responsive cushioning.</p>
+          <div class="buy">
+            <span class="price">$79.00</span>
+            <input type="checkbox" id="cart-3" class="cart-toggle">
+            <label for="cart-3" class="btn add" aria-label="Add running sneakers to cart"></label>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="thumb">
+          <img src="https://picsum.photos/seed/bag/400/260" alt="Laptop backpack">
+        </div>
+        <div class="info">
+          <h3>Urban Backpack</h3>
+          <div class="rating"><span class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9734;</span> <span>4.5</span></div>
+          <p>Water-resistant with a padded 16-inch laptop sleeve.</p>
+          <div class="buy">
+            <span class="price">$59.00</span>
+            <input type="checkbox" id="cart-4" class="cart-toggle">
+            <label for="cart-4" class="btn add" aria-label="Add laptop backpack to cart"></label>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="about" id="about">
+    <h2>About Trendly</h2>
+    <p>Trendly is a demo storefront built to practice product-card layouts with pure HTML &amp; CSS. Every card adapts from four columns on desktop down to one on mobile.</p>
+  </section>
+
+  <section class="contact" id="contact">
+    <h2>Need help?</h2>
+    <p>Browse the <a href="#shop">catalog</a> or read our <a href="#about">about page</a> for more info.</p>
+  </section>
+</main>
+<footer>&copy; 2026 Trendly &middot; Product card demo</footer>`}
+          css={`* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: system-ui, sans-serif; color: #0f172a; background: #f8fafc; }
+.site-header { position: sticky; top: 0; z-index: 10; background: #fff; border-bottom: 1px solid #e2e8f0; }
+.nav { max-width: 1100px; margin: 0 auto; display: flex; align-items: center; gap: 24px; padding: 16px 24px; }
+.brand { font-size: 1.3rem; font-weight: 900; color: #0f172a; text-decoration: none; }
+.brand span { color: #4f46e5; }
+.nav ul { list-style: none; display: flex; gap: 22px; margin: 0 auto; }
+.nav a { color: #475569; text-decoration: none; font-weight: 600; font-size: .9rem; }
+.nav a:hover { color: #4f46e5; }
+.strip { background: linear-gradient(135deg, #eef2ff, #fdf4ff); padding: 48px 24px; text-align: center; }
+.shop, .about, .contact { scroll-margin-top: 72px; }
+.strip h1 { font-size: clamp(1.6rem, 3.5vw, 2.4rem); }
+.strip p { color: #64748b; margin-top: 8px; }
+.shop { max-width: 1100px; margin: 0 auto; padding: 48px 24px; }
+.shop h2 { margin-bottom: 24px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(235px, 1fr)); gap: 22px; }
+.card { background: #fff; border: 1px solid #e2e8f0; border-radius: 16px; overflow: hidden; transition: transform .2s, box-shadow .2s; }
+.card:hover { transform: translateY(-4px); box-shadow: 0 16px 32px rgba(15,23,42,.1); }
+.thumb { position: relative; }
+.thumb img { width: 100%; height: 180px; object-fit: cover; display: block; }
+.tag { position: absolute; top: 12px; left: 12px; background: #4f46e5; color: #fff; font-size: .7rem; font-weight: 800; padding: 4px 10px; border-radius: 999px; }
+.card:nth-child(3) .tag { background: #ea580c; }
+.info { padding: 18px; }
+.info h3 { font-size: 1.05rem; }
+.rating { display: flex; align-items: center; gap: 6px; color: #64748b; font-size: .8rem; margin: 6px 0; }
+.stars { color: #f59e0b; letter-spacing: 1px; }
+.info p { color: #64748b; font-size: .85rem; line-height: 1.5; min-height: 2.6em; }
+.buy { display: flex; align-items: center; gap: 10px; margin-top: 14px; }
+.price { font-size: 1.15rem; font-weight: 900; margin-right: auto; }
+.cart-toggle { position: absolute; opacity: 0; pointer-events: none; }
+.btn { display: inline-block; padding: 10px 16px; border-radius: 10px; font-weight: 700; font-size: .82rem; text-decoration: none; border: 2px solid #4f46e5; color: #4f46e5; background: #fff; cursor: pointer; transition: background .2s, color .2s, transform .15s; user-select: none; }
+.btn:hover { background: #eef2ff; transform: translateY(-2px); }
+.add { flex: 1; text-align: center; }
+.add::after { content: "Add to Cart"; }
+.cart-toggle:checked + .add { background: #10b981; border-color: #10b981; color: #fff; }
+.cart-toggle:checked + .add::after { content: "Added \\2713"; }
+.about, .contact { max-width: 1100px; margin: 0 auto; padding: 32px 24px 8px; }
+.about h2, .contact h2 { margin-bottom: 10px; }
+.about p, .contact p { color: #64748b; line-height: 1.6; }
+.contact a { color: #4f46e5; font-weight: 700; }
+footer { text-align: center; padding: 32px 24px; color: #94a3b8; font-size: .85rem; }
+@media (max-width: 640px) {
+  .nav ul { gap: 12px; }
+  .grid { grid-template-columns: 1fr; }
+}`}
+        />
+
+        <DeveloperProject
+          num={5}
+          title="Pricing Page"
+          description="A dedicated pricing site with a monthly/yearly billing toggle, three feature-comparison plans, and an FAQ accordion built entirely with CSS and semantic HTML."
+          skills={["Checkbox Hack", ":has()", "details/summary", "Grid"]}
+          html={`<header class="site-header">
+  <nav class="nav">
+    <a href="#top" class="brand">Pricely<span>.</span></a>
+    <ul>
+      <li><a href="#top">Home</a></li>
+      <li><a href="#plans">Pricing</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+<main id="top">
+  <input type="checkbox" id="billing" class="billing-toggle" aria-label="Toggle between monthly and yearly billing">
+
+  <section class="intro">
+    <span class="eyebrow">Pricing</span>
+    <h1>Plans that scale with you</h1>
+    <p>No hidden fees. Upgrade or cancel anytime.</p>
+    <div class="billing">
+      <span>Monthly</span>
+      <label for="billing" class="switch" aria-hidden="true"></label>
+      <span>Yearly <b>-20%</b></span>
+    </div>
+  </section>
+
+  <section class="plans" id="plans">
+    <article class="plan">
+      <h3>Starter</h3>
+      <p class="price"><span class="month">$9</span><span class="year">$7</span><small>/mo</small></p>
+      <ul>
+        <li>Up to 3 projects</li>
+        <li>1 GB storage</li>
+        <li>Community support</li>
+      </ul>
+      <a href="#contact" class="btn btn-outline">Start Free</a>
+    </article>
+    <article class="plan featured">
+      <span class="badge">Best Value</span>
+      <h3>Pro</h3>
+      <p class="price"><span class="month">$29</span><span class="year">$23</span><small>/mo</small></p>
+      <ul>
+        <li>Unlimited projects</li>
+        <li>50 GB storage</li>
+        <li>Priority support</li>
+      </ul>
+      <a href="#contact" class="btn btn-primary">Choose Pro</a>
+    </article>
+    <article class="plan">
+      <h3>Team</h3>
+      <p class="price"><span class="month">$79</span><span class="year">$63</span><small>/mo</small></p>
+      <ul>
+        <li>Everything in Pro</li>
+        <li>500 GB storage</li>
+        <li>SSO &amp; analytics</li>
+      </ul>
+      <a href="#contact" class="btn btn-outline">Contact Sales</a>
+    </article>
+  </section>
+
+  <section class="faq" id="faq">
+    <h2>Frequently asked</h2>
+    <details>
+      <summary>Can I change plans later?</summary>
+      <p>Yes &mdash; upgrade or downgrade anytime, billed pro-rata.</p>
+    </details>
+    <details>
+      <summary>Is there a free trial?</summary>
+      <p>Every paid plan starts with a 14-day free trial. No card required.</p>
+    </details>
+    <details>
+      <summary>What payment methods do you accept?</summary>
+      <p>Cards, PayPal and bank transfer for annual plans.</p>
+    </details>
+  </section>
+
+  <section class="cta" id="contact">
+    <h2>Ready to get started?</h2>
+    <a href="#plans" class="btn btn-primary btn-lg">View Plans</a>
+  </section>
+</main>
+<footer>&copy; 2026 Pricely &middot; Pricing page demo</footer>`}
+          css={`* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: system-ui, sans-serif; color: #0f172a; background: #f8fafc; }
+.site-header { position: sticky; top: 0; z-index: 10; background: rgba(255,255,255,.92); backdrop-filter: blur(8px); border-bottom: 1px solid #e2e8f0; }
+.nav { max-width: 1080px; margin: 0 auto; display: flex; align-items: center; gap: 24px; padding: 16px 24px; }
+.brand { font-size: 1.3rem; font-weight: 900; color: #0f172a; text-decoration: none; }
+.brand span { color: #0ea5e9; }
+.nav ul { list-style: none; display: flex; gap: 22px; margin: 0 auto; }
+.nav a { color: #475569; text-decoration: none; font-weight: 600; font-size: .9rem; }
+.nav a:hover { color: #0ea5e9; }
+.billing-toggle { position: absolute; opacity: 0; pointer-events: none; }
+main section { scroll-margin-top: 72px; }
+.intro { max-width: 720px; margin: 0 auto; padding: 56px 24px 12px; text-align: center; }
+.eyebrow { display: inline-block; font-size: .75rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #0ea5e9; background: #e0f2fe; padding: 6px 14px; border-radius: 999px; }
+.intro h1 { font-size: clamp(1.8rem, 4vw, 2.6rem); margin: 16px 0 8px; }
+.intro > p { color: #64748b; }
+.billing { display: inline-flex; align-items: center; gap: 12px; margin-top: 24px; font-weight: 700; font-size: .9rem; }
+.billing b { color: #059669; font-size: .75rem; }
+.switch { position: relative; width: 46px; height: 26px; border-radius: 999px; background: #e2e8f0; cursor: pointer; transition: background .2s; }
+.switch::after { content: ""; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.25); transition: transform .2s; }
+main:has(#billing:checked) .switch { background: #0ea5e9; }
+main:has(#billing:checked) .switch::after { transform: translateX(20px); }
+.plans { max-width: 1080px; margin: 32px auto 0; padding: 0 24px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; align-items: stretch; }
+.plan { position: relative; background: #fff; border: 1px solid #e2e8f0; border-radius: 18px; padding: 30px 26px; display: flex; flex-direction: column; transition: transform .2s, box-shadow .2s; }
+.plan:hover { transform: translateY(-4px); box-shadow: 0 14px 30px rgba(15,23,42,.08); }
+.plan.featured { border-color: #0ea5e9; box-shadow: 0 18px 40px rgba(14,165,233,.18); }
+.badge { position: absolute; top: -13px; left: 50%; transform: translateX(-50%); background: linear-gradient(135deg, #0ea5e9, #6366f1); color: #fff; font-size: .7rem; font-weight: 800; padding: 6px 14px; border-radius: 999px; white-space: nowrap; }
+.price { font-size: 2.6rem; font-weight: 900; margin: 10px 0 4px; }
+.price small { font-size: .95rem; font-weight: 600; color: #94a3b8; }
+.price .year { display: none; }
+#billing:checked ~ .plans .month { display: none; }
+#billing:checked ~ .plans .year { display: inline; }
+.plan ul { list-style: none; margin: 14px 0 24px; text-align: left; }
+.plan li { padding: 6px 0 6px 26px; position: relative; color: #475569; font-size: .9rem; }
+.plan li::before { content: "\\2713"; position: absolute; left: 0; color: #10b981; font-weight: 800; }
+.btn { display: inline-block; padding: 11px 20px; border-radius: 10px; font-weight: 700; font-size: .9rem; text-decoration: none; border: 2px solid transparent; cursor: pointer; transition: transform .15s, box-shadow .15s, background .2s; margin-top: auto; text-align: center; }
+.btn:hover { transform: translateY(-2px); }
+.btn-primary { background: linear-gradient(135deg, #0ea5e9, #6366f1); color: #fff; box-shadow: 0 6px 18px rgba(14,165,233,.35); }
+.btn-outline { border-color: #bae6fd; color: #0284c7; background: #fff; }
+.btn-outline:hover { background: #e0f2fe; }
+.btn-lg { padding: 14px 32px; font-size: 1rem; }
+.faq { max-width: 720px; margin: 56px auto 0; padding: 0 24px; text-align: center; }
+.faq details { text-align: left; border: 1px solid #e2e8f0; border-radius: 12px; margin-top: 12px; background: #fff; }
+.faq summary { cursor: pointer; padding: 16px 18px; font-weight: 700; list-style: none; }
+.faq summary::after { content: "+"; float: right; color: #0ea5e9; font-size: 1.2rem; }
+.faq details[open] summary::after { content: "\\2212"; }
+.faq p { padding: 0 18px 16px; color: #64748b; font-size: .9rem; }
+.cta { max-width: 720px; margin: 56px auto 0; padding: 48px 24px; text-align: center; background: linear-gradient(135deg, #e0f2fe, #eef2ff); border-radius: 20px; }
+.cta h2 { margin-bottom: 18px; }
+footer { text-align: center; padding: 32px 24px; color: #94a3b8; font-size: .85rem; }
+@media (max-width: 760px) {
+  .plans { grid-template-columns: 1fr; }
+  .nav ul { gap: 12px; }
+}`}
+        />
+
+        <DeveloperProject
+          num={6}
+          title="Resume"
+          description="A personal resume site with an about profile, a work-experience timeline, animated skill bars, education, and call-to-action buttons — all responsive and easy to read."
+          skills={["Timeline Layout", "Skill Bars", "Flexbox", "Typography"]}
+          html={`<header class="site-header">
+  <nav class="nav">
+    <a href="#top" class="brand">DK<span>.</span></a>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+<main id="top">
+  <section class="profile" id="about">
+    <img src="https://picsum.photos/seed/avatar/120/120" alt="Portrait of Deepak Khanal">
+    <div class="profile-text">
+      <h1>Deepak Khanal</h1>
+      <p class="role">Frontend Student</p>
+      <p class="bio">Learning HTML &amp; CSS by building real projects, one at a time.</p>
+      <div class="chips">
+        <span class="chip">Birtamode, Jhapa, Nepal</span>
+        <span class="chip">Gomendra Multiple College</span>
+        <span class="chip">hello@example.com</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="exp" id="experience">
+    <h2>Experience</h2>
+    <div class="timeline">
+      <article class="item">
+        <span class="date">Current</span>
+        <h3>Building CodeCraft &middot; HTML &amp; CSS Course</h3>
+        <p>Writing lessons, live examples, and practice tasks for beginners.</p>
+      </article>
+      <article class="item">
+        <span class="date">Practice</span>
+        <h3>Personal Projects</h3>
+        <p>Portfolio, pricing page, dashboard, and this resume page &mdash; all in plain HTML &amp; CSS.</p>
+      </article>
+      <article class="item">
+        <span class="date">Next</span>
+        <h3>JavaScript</h3>
+        <p>Planning to learn JavaScript so pages can do more than look good.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="skills" id="skills">
+    <h2>Skills</h2>
+    <div class="skill">
+      <span class="label">HTML5</span>
+      <div class="bar"><span class="fill" style="width: 95%"></span></div>
+    </div>
+    <div class="skill">
+      <span class="label">CSS3, Flexbox &amp; Grid</span>
+      <div class="bar"><span class="fill" style="width: 90%"></span></div>
+    </div>
+    <div class="skill">
+      <span class="label">Responsive Design</span>
+      <div class="bar"><span class="fill" style="width: 85%"></span></div>
+    </div>
+    <div class="skill">
+      <span class="label">Accessibility</span>
+      <div class="bar"><span class="fill" style="width: 75%"></span></div>
+    </div>
+  </section>
+
+  <section class="edu" id="education">
+    <h2>Education</h2>
+    <article class="edu-item">
+      <h3>Student</h3>
+      <p>Gomendra Multiple College &middot; Birtamode, Jhapa, Nepal</p>
+    </article>
+  </section>
+
+  <section class="contact" id="contact">
+    <h2>Let&rsquo;s connect</h2>
+    <p>Open to internships and small freelance projects.</p>
+    <div class="btns">
+      <a href="#top" class="btn btn-primary">Contact Me</a>
+      <a href="#about" class="btn btn-ghost">View Profile</a>
+    </div>
+  </section>
+</main>
+<footer>&copy; 2026 Deepak Khanal &middot; Resume demo built with HTML &amp; CSS</footer>`}
+          css={`* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: system-ui, sans-serif; color: #1f2937; background: #f6f7fb; }
+.site-header { position: sticky; top: 0; z-index: 10; background: #111827; }
+.nav { max-width: 880px; margin: 0 auto; display: flex; align-items: center; padding: 14px 24px; }
+.brand { color: #fff; font-size: 1.2rem; font-weight: 900; text-decoration: none; }
+.brand span { color: #60a5fa; }
+.nav ul { list-style: none; display: flex; gap: 20px; margin: 0 auto; }
+.nav a { color: #9ca3af; text-decoration: none; font-weight: 600; font-size: .85rem; }
+.nav a:hover { color: #fff; }
+main { max-width: 880px; margin: 0 auto; padding: 0 24px; }
+main section { scroll-margin-top: 72px; }
+.profile { display: grid; grid-template-columns: auto 1fr; gap: 28px; align-items: center; padding: 56px 0 32px; }
+.profile img { width: 120px; height: 120px; border-radius: 50%; border: 4px solid #fff; box-shadow: 0 10px 24px rgba(17,24,39,.15); }
+h1 { font-size: clamp(1.8rem, 4vw, 2.5rem); }
+.role { color: #3b82f6; font-weight: 700; margin: 4px 0; }
+.bio { color: #6b7280; line-height: 1.6; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.chip { background: #eef2ff; color: #4338ca; font-size: .75rem; font-weight: 700; padding: 6px 12px; border-radius: 999px; }
+section { padding: 32px 0; }
+h2 { font-size: 1.4rem; margin-bottom: 20px; position: relative; padding-bottom: 10px; }
+h2::after { content: ""; position: absolute; left: 0; bottom: 0; width: 44px; height: 4px; border-radius: 999px; background: #3b82f6; }
+.timeline { border-left: 3px solid #e5e7eb; padding-left: 22px; }
+.item { position: relative; margin-bottom: 26px; }
+.item::before { content: ""; position: absolute; left: -29px; top: 6px; width: 12px; height: 12px; border-radius: 50%; background: #3b82f6; border: 3px solid #fff; box-shadow: 0 0 0 2px #bfdbfe; }
+.date { font-size: .75rem; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; color: #3b82f6; }
+.item h3 { margin: 4px 0; font-size: 1.05rem; }
+.item p { color: #6b7280; font-size: .9rem; line-height: 1.6; }
+.skill { margin-bottom: 14px; }
+.label { display: block; font-weight: 700; font-size: .85rem; margin-bottom: 6px; }
+.bar { height: 10px; border-radius: 999px; background: #e5e7eb; overflow: hidden; }
+.fill { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, #3b82f6, #60a5fa); animation: grow 1s ease both; transform-origin: left; }
+@keyframes grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.edu-item { background: #fff; border: 1px solid #e5e7eb; border-radius: 14px; padding: 20px; }
+.edu-item h3 { font-size: 1.05rem; }
+.edu-item p { color: #6b7280; font-size: .9rem; margin-top: 4px; }
+.contact { text-align: center; }
+.contact p { color: #6b7280; margin-bottom: 18px; }
+.btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+.btn { display: inline-block; padding: 11px 24px; border-radius: 10px; font-weight: 700; font-size: .9rem; text-decoration: none; cursor: pointer; transition: transform .15s, box-shadow .15s, background .2s; }
+.btn:hover { transform: translateY(-2px); }
+.btn-primary { background: #2563eb; color: #fff; box-shadow: 0 6px 16px rgba(37,99,235,.3); }
+.btn-ghost { background: #fff; color: #2563eb; border: 2px solid #bfdbfe; }
+.btn-ghost:hover { background: #eff6ff; }
+footer { text-align: center; padding: 32px 24px; color: #9ca3af; font-size: .85rem; }
+@media (max-width: 640px) {
+  .profile { grid-template-columns: 1fr; text-align: center; justify-items: center; }
+  .chips { justify-content: center; }
+  .nav ul { gap: 12px; }
 }`}
         />
 
         <TipCard variant="summary">
           <ul className="list-disc space-y-1 pl-5">
             <li>These projects are live, working demos &mdash; not just screenshots.</li>
+            <li>Each preview is sandboxed and isolated, so every link stays inside the demo.</li>
             <li>Open the code, copy it, and rebuild each one from memory.</li>
             <li>Try combining techniques from multiple projects to invent your own.</li>
           </ul>

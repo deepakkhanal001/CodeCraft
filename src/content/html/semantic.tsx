@@ -71,7 +71,7 @@ export function HtmlSemanticContent() {
 
   <aside>
     <h3>About the author</h3>
-    <p>Deepak is a web student from India.</p>
+    <p>Jane Doe is a beginner developer sharing what she learns about building for the web.</p>
   </aside>
 </main>
 

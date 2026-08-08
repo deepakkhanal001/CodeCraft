@@ -1,8 +1,17 @@
 "use client";
 
 import { createContext, useContext, useEffect, useState } from "react";
+import { storageGet, storageSet } from "@/lib/storage";
 
 type Theme = "light" | "dark";
+
+function prefersDarkScheme(): boolean {
+  try {
+    return window.matchMedia("(prefers-color-scheme: dark)").matches;
+  } catch {
+    return false;
+  }
+}
 
 const ThemeContext = createContext<{
   theme: Theme;
@@ -18,20 +27,20 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
-    const stored = localStorage.getItem("cssm-theme") as Theme | null;
-    const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+    const stored = storageGet("cssm-theme") as Theme | null;
+    const systemPrefersDark = prefersDarkScheme();
     // Hydration guard: localStorage/matchMedia are only available on the
     // client, so the theme must be resolved once after mount. This is a
     // deliberate, exception-worthy case of syncing with an external system.
     // eslint-disable-next-line react-hooks/set-state-in-effect
-    setTheme(stored || (prefersDark ? "dark" : "light"));
+    setTheme(stored || (systemPrefersDark ? "dark" : "light"));
     setMounted(true);
   }, []);
 
   useEffect(() => {
     if (!mounted) return;
     document.documentElement.setAttribute("data-theme", theme);
-    localStorage.setItem("cssm-theme", theme);
+    storageSet("cssm-theme", theme);
   }, [theme, mounted]);
 
   const toggle = () => setTheme((t) => (t === "light" ? "dark" : "light"));

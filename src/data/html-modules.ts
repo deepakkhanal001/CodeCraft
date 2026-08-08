@@ -29,7 +29,6 @@ export const htmlModules: Module[] = [
     num: 1,
     description:
       "Understand what HTML is, how a page is structured, and the anatomy of tags and elements.",
-    icon: "🌐",
     lessons: [
       { id: "intro", num: 1, title: "Introduction to HTML", chapter: "01" },
       { id: "structure", num: 2, title: "Document Structure", chapter: "02" },
@@ -42,7 +41,6 @@ export const htmlModules: Module[] = [
     num: 2,
     description:
       "Mark up headings, paragraphs, formatting, and quoted content the right way.",
-    icon: "✍️",
     lessons: [
       { id: "headings", num: 4, title: "Headings & Paragraphs", chapter: "04" },
       { id: "formatting", num: 5, title: "Text Formatting", chapter: "05" },
@@ -55,7 +53,6 @@ export const htmlModules: Module[] = [
     num: 3,
     description:
       "Connect pages with anchors and embed images, audio, and video.",
-    icon: "🔗",
     lessons: [
       { id: "links", num: 7, title: "Links & Anchors", chapter: "07" },
       { id: "images", num: 8, title: "Images", chapter: "08" },
@@ -68,7 +65,6 @@ export const htmlModules: Module[] = [
     num: 4,
     description:
       "Structure ordered and unordered lists and present tabular data cleanly.",
-    icon: "📋",
     lessons: [
       { id: "lists", num: 10, title: "Ordered & Unordered Lists", chapter: "10" },
       { id: "tables", num: 11, title: "Tables", chapter: "11" },
@@ -80,7 +76,6 @@ export const htmlModules: Module[] = [
     num: 5,
     description:
       "Collect user input with labels, the right input types, and validation.",
-    icon: "🧾",
     lessons: [
       { id: "form-basics", num: 12, title: "Form Basics", chapter: "12" },
       { id: "input-types", num: 13, title: "Input Types", chapter: "13" },
@@ -93,7 +88,6 @@ export const htmlModules: Module[] = [
     num: 6,
     description:
       "Use meaningful tags like header, nav, main, and article to boost SEO and accessibility.",
-    icon: "🧱",
     lessons: [
       { id: "semantic-elements", num: 15, title: "Semantic Elements", chapter: "15" },
       { id: "structure", num: 16, title: "Page Structure & SEO", chapter: "16" },
@@ -105,7 +99,6 @@ export const htmlModules: Module[] = [
     num: 7,
     description:
       "Go deeper with iframes, meta tags, entities, and modern HTML5 elements.",
-    icon: "⚙️",
     lessons: [
       { id: "iframes", num: 17, title: "Iframes", chapter: "17" },
       { id: "meta", num: 18, title: "Meta Tags & Entities", chapter: "18" },
@@ -118,7 +111,6 @@ export const htmlModules: Module[] = [
     num: 8,
     description:
       "Apply everything with a playground, mini projects, quizzes, and interview prep.",
-    icon: "🏆",
     lessons: [
       { id: "playground", num: 20, title: "Playground", chapter: "20" },
       { id: "mini-projects", num: 21, title: "Mini Projects", chapter: "21" },

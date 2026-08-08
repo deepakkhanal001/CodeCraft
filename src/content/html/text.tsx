@@ -22,7 +22,7 @@ export function HtmlTextContent() {
           Picking the right heading level is both a visual and an SEO decision.
         </LessonLead>
 
-        <SectionCard title="The Six Heading Levels" icon="🔠" iconBg="bg-[var(--primary-soft)]">
+        <SectionCard title="The Six Heading Levels">
           <DataTable
             headers={["Tag", "Default size", "Use for"]}
             rows={[
@@ -47,9 +47,6 @@ export function HtmlTextContent() {
 <p>Clean, bright cups with a slow pour.</p>
 <h3>French Press</h3>
 <p>Full-bodied coffee with a simple steeping process.</p>`}
-          css={`body { font-family: system-ui, sans-serif; max-width: 34rem; margin: 2rem auto; padding: 0 1rem; }
-h1 { color: #f97316; }
-p { color: #444; line-height: 1.6; }`}
         />
 
         <TipCard variant="best">
@@ -86,7 +83,7 @@ p { color: #444; line-height: 1.6; }`}
           meaning — pick the tag that matches the meaning, not just the look.
         </LessonLead>
 
-        <SectionCard title="Inline Formatting Tags" icon="🎨" iconBg="bg-[var(--primary-soft)]">
+        <SectionCard title="Inline Formatting Tags">
           <DataTable
             headers={["Tag", "Meaning", "Looks like"]}
             rows={[
@@ -116,9 +113,6 @@ p { color: #444; line-height: 1.6; }`}
 <p>Search for <mark>HTML Master</mark> to find this course.</p>
 <p>The <abbr title="World Health Organization">WHO</abbr> published a report.</p>
 <p>Use the <code>src</code> attribute for image paths.</p>`}
-          css={`body { font-family: system-ui, sans-serif; max-width: 32rem; margin: 1.5rem auto; padding: 0 1rem; }
-mark { background: #fed7aa; padding: 0 3px; border-radius: 3px; }
-code { background: #fff7ed; color: #ea580c; padding: 2px 5px; border-radius: 4px; }`}
         />
 
         <TipCard variant="best">
@@ -155,7 +149,7 @@ code { background: #fff7ed; color: #ea580c; padding: 2px 5px; border-radius: 4px
           accessibility and SEO win.
         </LessonLead>
 
-        <SectionCard title="Quote Tags" icon="💬" iconBg="bg-[var(--primary-soft)]">
+        <SectionCard title="Quote Tags">
           <DataTable
             headers={["Tag", "Use for", "Notes"]}
             rows={[
@@ -187,10 +181,6 @@ code { background: #fff7ed; color: #ea580c; padding: 2px 5px; border-radius: 4px
   Kathmandu, Nepal<br>
   <a href="mailto:jane@example.com">jane@example.com</a>
 </address>`}
-          css={`body { font-family: system-ui, sans-serif; max-width: 32rem; margin: 1.5rem auto; padding: 0 1rem; }
-blockquote { border-left: 4px solid #f97316; margin: 0 0 1rem; padding: 0.5rem 1rem; background: #fff7ed; border-radius: 0 8px 8px 0; }
-cite { font-style: italic; color: #888; }
-address { font-style: normal; background: #f5f5f5; padding: 10px; border-radius: 8px; margin-top: 1rem; }`}
         />
 
         <TipCard variant="best">

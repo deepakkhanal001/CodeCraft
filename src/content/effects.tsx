@@ -21,7 +21,7 @@ export function EffectsContent() {
           surrounding layout. They are GPU-accelerated for smooth performance.
         </LessonLead>
 
-        <SectionCard title="Transform Functions" icon="🔄" iconBg="bg-[var(--primary-soft)]">
+        <SectionCard title="Transform Functions">
           <DataTable
             headers={["Function", "Syntax", "Effect"]}
             rows={[
@@ -69,7 +69,7 @@ export function EffectsContent() {
           like hover, focus, or class toggle.
         </LessonLead>
 
-        <SectionCard title="Transition Properties" icon="⚡" iconBg="bg-[var(--primary-soft)]">
+        <SectionCard title="Transition Properties">
           <DataTable
             headers={["Property", "Values", "Effect"]}
             rows={[
@@ -123,7 +123,7 @@ export function EffectsContent() {
           loop, play in reverse, and have multiple keyframes.
         </LessonLead>
 
-        <SectionCard title="Animation Properties" icon="🎬" iconBg="bg-[var(--primary-soft)]">
+        <SectionCard title="Animation Properties">
           <DataTable
             headers={["Property", "Values", "Effect"]}
             rows={[

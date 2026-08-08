@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Check, Copy, Eye, EyeOff } from "lucide-react";
 import { highlightCss, highlightHtml } from "@/lib/highlight";
+import { copyText } from "@/lib/clipboard";
 import { PreviewFrame } from "@/components/ui/PreviewFrame";
 
 const PLACEHOLDER = "/* No separate CSS needed for inline styles. */";
@@ -40,9 +41,8 @@ export function CodeBlock({
 
   const copyCode = async () => {
     const cssPart = hasCss ? `\n\n/* CSS */\n${css}` : "";
-    await navigator.clipboard.writeText(
-      `<!-- HTML -->\n${html}${cssPart}`
-    );
+    const ok = await copyText(`<!-- HTML -->\n${html}${cssPart}`);
+    if (!ok) return;
     setCopied(true);
     if (copyTimer.current) clearTimeout(copyTimer.current);
     copyTimer.current = setTimeout(() => setCopied(false), 1600);

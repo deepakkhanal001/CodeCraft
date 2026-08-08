@@ -25,7 +25,7 @@ export function LayoutContent() {
 
         <BoxModelDemo />
 
-        <SectionCard title="box-sizing" icon="📦" iconBg="bg-[var(--primary-soft)]">
+        <SectionCard title="box-sizing">
           <p className="text-sm text-[var(--muted)] mb-3">
             <b>content-box</b> (default) adds padding+border to the width. <b>border-box</b> includes them, so a 100px wide box stays 100px.
           </p>

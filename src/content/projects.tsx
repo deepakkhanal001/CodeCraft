@@ -238,7 +238,7 @@ export function ProjectsContent() {
           Learn to identify and fix common CSS issues using browser DevTools.
         </LessonLead>
 
-        <SectionCard title="Common CSS Bugs & Fixes" icon="🐛" iconBg="bg-[var(--danger-soft)]">
+        <SectionCard title="Common CSS Bugs & Fixes">
           <DataTable
             headers={["Bug", "Cause", "Fix"]}
             rows={[
@@ -264,7 +264,7 @@ export function ProjectsContent() {
           Common CSS interview questions and how to answer them confidently.
         </LessonLead>
 
-        <SectionCard title="Must-Know Questions" icon="🎯" iconBg="bg-[var(--primary-soft)]">
+        <SectionCard title="Must-Know Questions">
           <div className="space-y-4">
             {[
               { q: "What is the CSS box model?", a: "Every element is a box with content, padding, border, and margin. border-box makes width include padding+border." },
@@ -298,7 +298,7 @@ export function ProjectsContent() {
           Quick reference guides for the most commonly used CSS properties.
         </LessonLead>
 
-        <SectionCard title="Flexbox Cheat Sheet" icon="📦" iconBg="bg-[var(--primary-soft)]">
+        <SectionCard title="Flexbox Cheat Sheet">
           <div className="grid gap-2 sm:grid-cols-2 text-sm">
             {[
               ["display: flex", "Activates flexbox"],
@@ -318,7 +318,7 @@ export function ProjectsContent() {
           </div>
         </SectionCard>
 
-        <SectionCard title="Grid Cheat Sheet" icon="📐" iconBg="bg-[var(--primary-soft)]">
+        <SectionCard title="Grid Cheat Sheet">
           <div className="grid gap-2 sm:grid-cols-2 text-sm">
             {[
               ["display: grid", "Activates grid"],
@@ -338,7 +338,7 @@ export function ProjectsContent() {
           </div>
         </SectionCard>
 
-        <SectionCard title="Transition & Animation Cheat Sheet" icon="⚡" iconBg="bg-[var(--primary-soft)]">
+        <SectionCard title="Transition & Animation Cheat Sheet">
           <div className="grid gap-2 sm:grid-cols-2 text-sm">
             {[
               ["transition", "property duration timing-function delay"],

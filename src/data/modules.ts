@@ -22,7 +22,6 @@ export interface Module {
   title: string;
   num: number;
   description: string;
-  icon: string;
   lessons: Lesson[];
 }
 
@@ -43,7 +42,6 @@ export const modules: Module[] = [
     title: "Getting Started",
     num: 1,
     description: "Learn the fundamentals of CSS and how to apply styles to HTML.",
-    icon: "🚀",
     lessons: [
       { id: "intro", num: 1, title: "Introduction to CSS", chapter: "01" },
       { id: "syntax", num: 2, title: "CSS Syntax", chapter: "02" },
@@ -55,7 +53,6 @@ export const modules: Module[] = [
     title: "Selectors & Values",
     num: 2,
     description: "Master CSS selectors and understand different value types.",
-    icon: "🎯",
     lessons: [
       { id: "selectors", num: 4, title: "Selectors", chapter: "04" },
       { id: "colors", num: 5, title: "Colors", chapter: "05" },
@@ -67,7 +64,6 @@ export const modules: Module[] = [
     title: "Styling",
     num: 3,
     description: "Style text, backgrounds, and borders to make pages visually appealing.",
-    icon: "🎨",
     lessons: [
       { id: "typography", num: 7, title: "Typography", chapter: "07" },
       { id: "background", num: 8, title: "Background", chapter: "08" },
@@ -79,7 +75,6 @@ export const modules: Module[] = [
     title: "Layout",
     num: 4,
     description: "Understand the box model, display, positioning, flexbox, and grid.",
-    icon: "📐",
     lessons: [
       { id: "box-model", num: 10, title: "Box Model", chapter: "10" },
       { id: "display", num: 11, title: "Display", chapter: "11" },
@@ -93,7 +88,6 @@ export const modules: Module[] = [
     title: "Components",
     num: 5,
     description: "Build common UI components like lists, tables, forms, and images.",
-    icon: "🧩",
     lessons: [
       { id: "lists", num: 15, title: "Lists", chapter: "15" },
       { id: "tables", num: 16, title: "Tables", chapter: "16" },
@@ -106,7 +100,6 @@ export const modules: Module[] = [
     title: "Effects",
     num: 6,
     description: "Use transforms, transitions, and animations to add subtle motion to your pages.",
-    icon: "✨",
     lessons: [
       { id: "transform", num: 19, title: "Transform", chapter: "19" },
       { id: "transition", num: 20, title: "Transition", chapter: "20" },
@@ -118,7 +111,6 @@ export const modules: Module[] = [
     title: "Modern CSS",
     num: 7,
     description: "Explore responsive design, variables, and modern CSS functions.",
-    icon: "⚡",
     lessons: [
       { id: "responsive-design", num: 22, title: "Responsive Design", chapter: "22" },
       { id: "css-variables", num: 23, title: "CSS Variables", chapter: "23" },
@@ -130,7 +122,6 @@ export const modules: Module[] = [
     title: "Projects & Practice",
     num: 8,
     description: "Apply what you've learned through projects, quizzes, and interview prep.",
-    icon: "🏆",
     lessons: [
       { id: "playground", num: 25, title: "Playground", chapter: "25" },
       { id: "mini-projects", num: 26, title: "Mini Projects", chapter: "26" },

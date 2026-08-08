@@ -23,7 +23,7 @@ export function HtmlFormsContent() {
           <InlineCode>method</InlineCode>, and guides the user clearly.
         </LessonLead>
 
-        <SectionCard title="Form Anatomy" icon="📝" iconBg="bg-[var(--primary-soft)]">
+        <SectionCard title="Form Anatomy">
           <DataTable
             headers={["Element", "Purpose", "Key attributes"]}
             rows={[
@@ -70,14 +70,6 @@ export function HtmlFormsContent() {
     <button type="submit">Send message</button>
   </fieldset>
 </form>`}
-          css={`body { font-family: system-ui, sans-serif; max-width: 28rem; margin: 1.5rem auto; padding: 0 1rem; }
-fieldset { border: 2px solid #fed7aa; border-radius: 12px; padding: 18px; }
-legend { font-weight: 800; color: #ea580c; padding: 0 6px; }
-label { display: block; font-weight: 700; margin: 12px 0 4px; font-size: 0.9rem; }
-input, select, textarea { width: 100%; padding: 10px; border: 2px solid #ddd; border-radius: 8px; font-family: inherit; }
-input:focus, select:focus, textarea:focus { outline: none; border-color: #f97316; }
-button { width: 100%; margin-top: 14px; padding: 12px; background: #f97316; color: #fff; border: none; border-radius: 8px; font-weight: 800; cursor: pointer; }
-button:hover { background: #ea580c; }`}
         />
 
         <TipCard variant="best">
@@ -114,7 +106,7 @@ button:hover { background: #ea580c; }`}
           that appears on phones and how the browser validates the value.
         </LessonLead>
 
-        <SectionCard title="Essential Input Types" icon="⌨️" iconBg="bg-[var(--primary-soft)]">
+        <SectionCard title="Essential Input Types">
           <DataTable
             headers={["Type", "Example", "Notes"]}
             rows={[
@@ -158,13 +150,6 @@ button:hover { background: #ea580c; }`}
 
   <label><input type="checkbox" name="terms" required> I accept the terms</label>
 </form>`}
-          css={`body { font-family: system-ui, sans-serif; max-width: 28rem; margin: 1.5rem auto; padding: 0 1rem; }
-label { display: block; font-weight: 700; margin: 12px 0 4px; font-size: 0.9rem; }
-input[type="number"], input[type="date"], input[type="file"] { width: 100%; padding: 9px; border: 2px solid #ddd; border-radius: 8px; }
-input[type="radio"], input[type="checkbox"] { margin-right: 6px; }
-fieldset { border: 2px solid #fed7aa; border-radius: 10px; margin: 14px 0; }
-legend { font-weight: 800; color: #ea580c; }
-output { font-weight: 800; color: #f97316; }`}
         />
 
         <TipCard variant="best">
@@ -201,7 +186,7 @@ output { font-weight: 800; color: #f97316; }`}
           server — and it's free, accessible, and easy.
         </LessonLead>
 
-        <SectionCard title="Validation Attributes" icon="🛡️" iconBg="bg-[var(--primary-soft)]">
+        <SectionCard title="Validation Attributes">
           <DataTable
             headers={["Attribute", "Example", "Effect"]}
             rows={[
@@ -235,14 +220,6 @@ output { font-weight: 800; color: #f97316; }`}
 
   <button type="submit">Sign up</button>
 </form>`}
-          css={`body { font-family: system-ui, sans-serif; max-width: 28rem; margin: 1.5rem auto; padding: 0 1rem; }
-h3 { color: #f97316; }
-label { display: block; font-weight: 700; margin: 12px 0 4px; font-size: 0.9rem; }
-input { width: 100%; padding: 10px; border: 2px solid #ddd; border-radius: 8px; }
-input:invalid { border-color: #ef4444; }
-input:valid { border-color: #16a34a; }
-input:focus { outline: 3px solid #fed7aa; }
-button { width: 100%; margin-top: 14px; padding: 12px; background: #f97316; color: #fff; border: none; border-radius: 8px; font-weight: 800; cursor: pointer; }`}
         />
 
         <TipCard variant="best">

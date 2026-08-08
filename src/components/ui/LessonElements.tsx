@@ -1,7 +1,5 @@
 "use client";
 
-import { cn } from "@/lib/utils";
-
 export function InlineCode({ children }: { children: React.ReactNode }) {
   return (
     <code className="rounded-md border border-[var(--primary)]/10 bg-[var(--primary-soft)] px-1.5 py-0.5 font-mono text-[0.85em] font-semibold text-[var(--primary)]">
@@ -12,9 +10,9 @@ export function InlineCode({ children }: { children: React.ReactNode }) {
 
 export function LessonTag({ module, num }: { module: string; num: number }) {
   return (
-    <span className="mb-4 inline-flex items-center gap-1.5 rounded-full bg-[var(--primary-soft)] px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.1em] text-[var(--primary)]">
+    <p className="mb-3 text-[11px] font-bold uppercase tracking-[0.12em] text-[var(--primary)]">
       Module {num} &middot; {module}
-    </span>
+    </p>
   );
 }
 
@@ -46,28 +44,15 @@ export function LessonLead({ children }: { children: React.ReactNode }) {
 
 export function SectionCard({
   title,
-  icon,
-  iconBg,
   children,
 }: {
   title: string;
-  icon: string;
-  iconBg: string;
   children: React.ReactNode;
 }) {
   return (
-    <div className="card card-hover my-5 p-6">
-      <h3 className="mb-5 flex items-center gap-3 text-lg font-bold text-[var(--text)]">
-        <span
-          className={cn(
-            "inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-base",
-            iconBg
-          )}
-        >
-          {icon}
-        </span>
-        {title}
-      </h3>
+    <div className="card my-5 p-6">
+      <h3 className="mb-4 text-lg font-bold text-[var(--text)]">{title}</h3>
+      <div className="mb-5 h-px bg-[var(--border)]" />
       {children}
     </div>
   );
@@ -76,10 +61,7 @@ export function SectionCard({
 export function BoxModelDemo() {
   return (
     <div className="card my-5 p-6">
-      <h3 className="mb-6 flex items-center gap-3 text-lg font-bold text-[var(--text)]">
-        <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[var(--primary-soft)] text-base">
-          📦
-        </span>
+      <h3 className="mb-6 text-lg font-bold text-[var(--text)]">
         The Four Layers
       </h3>
       <div className="grid place-items-center p-4">

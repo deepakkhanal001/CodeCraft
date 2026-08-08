@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ChevronDown, Rocket } from "lucide-react";
+import { ChevronDown } from "lucide-react";
 import { cn } from "@/lib/utils";
 import {
   moduleIconMap,
@@ -14,17 +14,14 @@ export function ModuleNav({
   modules,
   onNavigate,
   basePath = "/module",
-  courseTitle = "CSS",
   iconMap = moduleIconMap,
 }: {
   modules: Module[];
   onNavigate?: () => void;
   basePath?: string;
-  courseTitle?: string;
   iconMap?: Record<string, LucideIcon>;
 }) {
   const pathname = usePathname();
-  const totalLessons = modules.reduce((n, m) => n + m.lessons.length, 0);
 
   return (
     <nav className="p-4 pb-8">
@@ -99,24 +96,6 @@ export function ModuleNav({
           </div>
         );
       })}
-
-      <div className="mt-6 overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--surface)]">
-        <div className="h-1 w-full bg-[var(--primary)]" />
-        <div className="flex items-start gap-3 p-4">
-          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[var(--primary-soft)] text-[var(--primary)]">
-            <Rocket size={16} />
-          </span>
-          <div>
-            <div className="mb-1 text-xs font-bold text-[var(--text)]">
-              Stay on track
-            </div>
-            <p className="text-[11px] leading-relaxed text-[var(--muted)]">
-              Complete all {totalLessons} lessons to master {courseTitle}, from
-              basics to advanced.
-            </p>
-          </div>
-        </div>
-      </div>
     </nav>
   );
 }

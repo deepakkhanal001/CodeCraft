@@ -22,7 +22,7 @@ export function HtmlLinksMediaContent() {
           tag turns text or images into clickable navigation.
         </LessonLead>
 
-        <SectionCard title="Anchor Attributes" icon="🔗" iconBg="bg-[var(--primary-soft)]">
+        <SectionCard title="Anchor Attributes">
           <DataTable
             headers={["Attribute", "Example", "Purpose"]}
             rows={[
@@ -35,7 +35,7 @@ export function HtmlLinksMediaContent() {
           />
         </SectionCard>
 
-        <SectionCard title="Href Targets" icon="🎯" iconBg="bg-[var(--primary-soft)]">
+        <SectionCard title="Href Targets">
           <DataTable
             headers={["href value", "What it does"]}
             rows={[
@@ -76,14 +76,6 @@ export function HtmlLinksMediaContent() {
 </section>
 
 <p><a href="#top">Back to top</a></p>`}
-          css={`body { font-family: system-ui, sans-serif; max-width: 32rem; margin: 1.5rem auto; padding: 0 1rem; }
-.menu { display: flex; gap: 10px; padding: 10px; background: #fff7ed; border-radius: 10px; }
-.menu a { color: #ea580c; font-weight: 700; text-decoration: none; }
-.menu a:hover { text-decoration: underline; }
-a { color: #f97316; }
-section { margin-top: 1rem; }
-h2 { color: #9a3412; font-size: 1.1rem; margin: 0 0 .25rem; }
-p { color: #444; }`}
         />
 
         <TipCard variant="best">
@@ -116,7 +108,7 @@ p { color: #444; }`}
           tag is a void element with two required attributes: <InlineCode>src</InlineCode> and <InlineCode>alt</InlineCode>.
         </LessonLead>
 
-        <SectionCard title="Image Attributes" icon="🖼️" iconBg="bg-[var(--primary-soft)]">
+        <SectionCard title="Image Attributes">
           <DataTable
             headers={["Attribute", "Example", "Purpose"]}
             rows={[
@@ -146,10 +138,6 @@ p { color: #444; }`}
 </figure>
 <p>A decorative banner image:</p>
 <img src="https://picsum.photos/seed/html8b/400/80" alt="" width="400" height="80" aria-hidden="true">`}
-          css={`body { font-family: system-ui, sans-serif; max-width: 30rem; margin: 1.5rem auto; padding: 0 1rem; }
-img { border-radius: 10px; max-width: 100%; }
-figcaption { font-size: 0.85rem; color: #888; margin-top: 6px; text-align: center; }
-p { color: #444; }`}
         />
 
         <TipCard variant="best">
@@ -183,7 +171,7 @@ p { color: #444; }`}
           elements give you controls, sources, and fallbacks.
         </LessonLead>
 
-        <SectionCard title="Media Elements" icon="🎬" iconBg="bg-[var(--primary-soft)]">
+        <SectionCard title="Media Elements">
           <DataTable
             headers={["Element", "Attributes", "Notes"]}
             rows={[
@@ -216,10 +204,6 @@ p { color: #444; }`}
   title="YouTube video player"
   allowfullscreen
 ></iframe>`}
-          css={`body { font-family: system-ui, sans-serif; max-width: 32rem; margin: 1.5rem auto; padding: 0 1rem; }
-audio { width: 100%; border-radius: 8px; }
-iframe { border: none; border-radius: 10px; max-width: 100%; }
-p { color: #444; }`}
         />
 
         <TipCard variant="performance">

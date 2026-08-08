@@ -21,7 +21,7 @@ export function HtmlListsTablesContent() {
           lists use numbers, and definition lists pair terms with descriptions.
         </LessonLead>
 
-        <SectionCard title="List Types" icon="📋" iconBg="bg-[var(--primary-soft)]">
+        <SectionCard title="List Types">
           <DataTable
             headers={["Element", "Marker", "Use for"]}
             rows={[
@@ -34,7 +34,7 @@ export function HtmlListsTablesContent() {
           />
         </SectionCard>
 
-        <SectionCard title="Ordered List Attributes" icon="🔢" iconBg="bg-[var(--primary-soft)]">
+        <SectionCard title="Ordered List Attributes">
           <DataTable
             headers={["Attribute", "Example", "Effect"]}
             rows={[
@@ -75,11 +75,6 @@ export function HtmlListsTablesContent() {
   <dt>CSS</dt>
   <dd>Cascading Style Sheets — the visual layer.</dd>
 </dl>`}
-          css={`body { font-family: system-ui, sans-serif; max-width: 30rem; margin: 1.5rem auto; padding: 0 1rem; }
-h3 { color: #f97316; }
-ul, ol, dl { color: #444; line-height: 1.6; }
-dt { font-weight: 700; color: #111; }
-dd { margin-left: 1.2rem; color: #666; }`}
         />
 
         <TipCard variant="best">
@@ -116,7 +111,7 @@ dd { margin-left: 1.2rem; color: #666; }`}
           uses four structural tags: <InlineCode>&lt;thead&gt;</InlineCode>, <InlineCode>&lt;tbody&gt;</InlineCode>, <InlineCode>&lt;tfoot&gt;</InlineCode>, and <InlineCode>&lt;caption&gt;</InlineCode>.
         </LessonLead>
 
-        <SectionCard title="Table Structure" icon="📊" iconBg="bg-[var(--primary-soft)]">
+        <SectionCard title="Table Structure">
           <DataTable
             headers={["Tag", "Purpose", "Child tags"]}
             rows={[
@@ -131,7 +126,7 @@ dd { margin-left: 1.2rem; color: #666; }`}
           />
         </SectionCard>
 
-        <SectionCard title="Cell Attributes" icon="🔧" iconBg="bg-[var(--primary-soft)]">
+        <SectionCard title="Cell Attributes">
           <DataTable
             headers={["Attribute", "Example", "Effect"]}
             rows={[
@@ -163,12 +158,6 @@ dd { margin-left: 1.2rem; color: #666; }`}
     <tr><th scope="row">Total</th><td>670</td><td>825</td></tr>
   </tfoot>
 </table>`}
-          css={`body { font-family: system-ui, sans-serif; max-width: 32rem; margin: 1.5rem auto; padding: 0 1rem; }
-table { width: 100%; border-collapse: collapse; }
-caption { font-weight: 800; padding-bottom: 8px; color: #f97316; }
-th, td { border: 1px solid #ddd; padding: 8px 12px; text-align: left; }
-thead th { background: #fff7ed; color: #ea580c; }
-tfoot th { background: #f5f5f5; }`}
         />
 
         <p className="mb-2">
@@ -198,12 +187,6 @@ tfoot th { background: #f5f5f5; }`}
     </tr>
   </tfoot>
 </table>`}
-          css={`body { font-family: system-ui, sans-serif; max-width: 28rem; margin: 1.5rem auto; padding: 0 1rem; }
-table { width: 100%; border-collapse: collapse; }
-caption { font-weight: 800; padding-bottom: 8px; color: #4f46e5; }
-th, td { border: 1px solid #ddd; padding: 8px 12px; text-align: left; }
-thead th { background: #eef2ff; color: #4338ca; }
-tfoot th { background: #f5f5f5; text-align: center; color: #6b7280; }`}
         />
 
         <p className="mb-2">
@@ -241,11 +224,6 @@ tfoot th { background: #f5f5f5; text-align: center; color: #6b7280; }`}
     </tr>
   </tbody>
 </table>`}
-          css={`body { font-family: system-ui, sans-serif; max-width: 28rem; margin: 1.5rem auto; padding: 0 1rem; }
-table { width: 100%; border-collapse: collapse; }
-caption { font-weight: 800; padding-bottom: 8px; color: #4f46e5; }
-th, td { border: 1px solid #ddd; padding: 8px 12px; text-align: left; }
-thead th { background: #eef2ff; color: #4338ca; }`}
         />
 
         <TipCard variant="best">

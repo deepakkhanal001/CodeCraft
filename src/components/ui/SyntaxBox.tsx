@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Check, Copy } from "lucide-react";
 import { highlightCss, highlightHtml } from "@/lib/highlight";
+import { copyText } from "@/lib/clipboard";
 
 export function SyntaxBox({
   title,
@@ -25,7 +26,8 @@ export function SyntaxBox({
   }, []);
 
   const copyCode = async () => {
-    await navigator.clipboard.writeText(children);
+    const ok = await copyText(children);
+    if (!ok) return;
     setCopied(true);
     if (copyTimer.current) clearTimeout(copyTimer.current);
     copyTimer.current = setTimeout(() => setCopied(false), 1600);

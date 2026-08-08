@@ -7,11 +7,9 @@ import { htmlIconMap } from "@/data/html-modules";
 export function Sidebar({
   modules,
   basePath = "/module",
-  courseTitle = "CSS",
 }: {
   modules: Module[];
   basePath?: string;
-  courseTitle?: string;
 }) {
   const iconMap = basePath === "/html" ? htmlIconMap : moduleIconMap;
 
@@ -21,12 +19,7 @@ export function Sidebar({
       role="navigation"
       aria-label="Course modules"
     >
-      <ModuleNav
-        modules={modules}
-        basePath={basePath}
-        courseTitle={courseTitle}
-        iconMap={iconMap}
-      />
+      <ModuleNav modules={modules} basePath={basePath} iconMap={iconMap} />
     </aside>
   );
 }

@@ -21,7 +21,7 @@ export function StylingContent() {
           looks, reads and breathes.
         </LessonLead>
 
-        <SectionCard title="Text Properties Cheat Table" icon="📝" iconBg="bg-[var(--primary-soft)]">
+        <SectionCard title="Text Properties Cheat Table">
           <DataTable
             headers={["Property", "Common values", "Purpose"]}
             rows={[
@@ -85,7 +85,7 @@ export function StylingContent() {
           properties control how they are drawn.
         </LessonLead>
 
-        <SectionCard title="Background Properties" icon="🎨" iconBg="bg-[var(--primary-soft)]">
+        <SectionCard title="Background Properties">
           <DataTable
             headers={["Property", "Values / Example", "Purpose"]}
             rows={[
@@ -139,7 +139,7 @@ export function StylingContent() {
           and avatars.
         </LessonLead>
 
-        <SectionCard title="Border Properties" icon="🗺️" iconBg="bg-[var(--primary-soft)]">
+        <SectionCard title="Border Properties">
           <DataTable
             headers={["Property", "Values", "Purpose"]}
             rows={[

@@ -68,7 +68,7 @@ export function TipCard({
   return (
     <div
       className={cn(
-        "my-5 overflow-hidden rounded-2xl border border-[var(--border)] shadow-sm transition-all duration-300 hover:-translate-y-0.5",
+        "my-5 overflow-hidden rounded-2xl border border-[var(--border)] shadow-sm",
         v.bg,
         v.ring
       )}

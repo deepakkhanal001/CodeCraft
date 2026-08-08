@@ -21,7 +21,7 @@ export function SelectorsContent() {
           selectors well means writing less CSS that does more.
         </LessonLead>
 
-        <SectionCard title="Basic Selectors" icon="🎯" iconBg="bg-[var(--primary-soft)]">
+        <SectionCard title="Basic Selectors">
           <DataTable
             headers={["Selector", "Example", "Targets"]}
             rows={[
@@ -34,7 +34,7 @@ export function SelectorsContent() {
           />
         </SectionCard>
 
-        <SectionCard title="Combinators (relationships)" icon="🔗" iconBg="bg-[var(--primary-soft)]">
+        <SectionCard title="Combinators (relationships)">
           <DataTable
             headers={["Combinator", "Symbol", "Example", "Meaning"]}
             rows={[
@@ -46,7 +46,7 @@ export function SelectorsContent() {
           />
         </SectionCard>
 
-        <SectionCard title="Attribute Selectors" icon="📋" iconBg="bg-[var(--primary-soft)]">
+        <SectionCard title="Attribute Selectors">
           <DataTable
             headers={["Pattern", "Example", "Matches when…"]}
             rows={[
@@ -59,7 +59,7 @@ export function SelectorsContent() {
           />
         </SectionCard>
 
-        <SectionCard title="Pseudo-classes (states)" icon="🎭" iconBg="bg-[var(--primary-soft)]">
+        <SectionCard title="Pseudo-classes (states)">
           <p className="text-sm text-[var(--muted)] mb-3">
             Pseudo-classes select elements based on state or position. They start
             with a single colon <InlineCode>:</InlineCode>.
@@ -80,7 +80,7 @@ export function SelectorsContent() {
           />
         </SectionCard>
 
-        <SectionCard title="Pseudo-elements (parts of an element)" icon="✂️" iconBg="bg-[var(--primary-soft)]">
+        <SectionCard title="Pseudo-elements (parts of an element)">
           <p className="text-sm text-[var(--muted)] mb-3">
             Pseudo-elements style a <i>part</i> of an element. They use two
             colons <InlineCode>::</InlineCode>.
@@ -113,7 +113,7 @@ export function SelectorsContent() {
 .menu li.active { background: #4f46e5; color: #fff; font-weight: 700; }`}
         />
 
-        <SectionCard title="Specificity (why some rules win)" icon="⚖️" iconBg="bg-[var(--primary-soft)]">
+        <SectionCard title="Specificity (why some rules win)">
           <p className="text-sm text-[var(--muted)] mb-3">When two rules target the same element, the more specific selector wins.</p>
           <DataTable
             headers={["Selector type", "Points", "Example"]}
@@ -160,7 +160,7 @@ export function SelectorsContent() {
           ways to write the same color.
         </LessonLead>
 
-        <SectionCard title="Every Color Format" icon="🌈" iconBg="bg-[var(--primary-soft)]">
+        <SectionCard title="Every Color Format">
           <DataTable
             headers={["Format", "Example", "Notes"]}
             rows={[
@@ -176,7 +176,7 @@ export function SelectorsContent() {
           />
         </SectionCard>
 
-        <SectionCard title="Gradients (color transitions)" icon="🎨" iconBg="bg-[var(--primary-soft)]">
+        <SectionCard title="Gradients (color transitions)">
           <p className="text-sm text-[var(--muted)] mb-3">
             Gradients are background images drawn by CSS. <InlineCode>linear-gradient()</InlineCode> transitions along a line; <InlineCode>radial-gradient()</InlineCode> spreads out from a center.
           </p>
@@ -225,7 +225,7 @@ export function SelectorsContent() {
           families — absolute and relative — behave very differently.
         </LessonLead>
 
-        <SectionCard title="Absolute units (fixed size)" icon="📏" iconBg="bg-[var(--primary-soft)]">
+        <SectionCard title="Absolute units (fixed size)">
           <DataTable
             headers={["Unit", "Name", "Size"]}
             rows={[
@@ -239,7 +239,7 @@ export function SelectorsContent() {
           />
         </SectionCard>
 
-        <SectionCard title="Relative units (scale with context)" icon="📐" iconBg="bg-[var(--primary-soft)]">
+        <SectionCard title="Relative units (scale with context)">
           <DataTable
             headers={["Unit", "Relative to", "Use case"]}
             rows={[

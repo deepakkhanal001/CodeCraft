@@ -39,7 +39,6 @@ export function Header() {
   const activeModules = isHtml ? htmlModules : modules;
   const activeIconMap = isHtml ? htmlIconMap : moduleIconMap;
   const activeBasePath = isHtml ? "/html" : "/module";
-  const activeCourseTitle = isHtml ? "HTML" : "CSS";
 
   const results = useMemo<SearchResult[]>(() => {
     const q = searchVal.trim().toLowerCase();
@@ -311,7 +310,6 @@ export function Header() {
             <ModuleNav
               modules={activeModules}
               basePath={activeBasePath}
-              courseTitle={activeCourseTitle}
               iconMap={activeIconMap}
               onNavigate={() => setMenuOpen(false)}
             />

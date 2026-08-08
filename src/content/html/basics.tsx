@@ -25,23 +25,23 @@ export function HtmlBasicsContent() {
         </LessonLead>
 
         <div className="grid gap-4 sm:grid-cols-3">
-          <InfoCard icon="🧬" title="What is HTML?">
+          <InfoCard title="What is HTML?">
             <b>HTML</b> stands for <b>HyperText Markup Language</b>. It is not a
             programming language — it <i>marks up</i> content using tags so the
             browser can render structure and meaning.
           </InfoCard>
-          <InfoCard icon="🏗️" title="HTML + CSS + JS">
+          <InfoCard title="HTML + CSS + JS">
             HTML is the structure, CSS is the style, JavaScript is the behavior.
             A page needs all three to be a modern web app, but HTML comes first.
           </InfoCard>
-          <InfoCard icon="🌍" title="Real-World Use">
+          <InfoCard title="Real-World Use">
             Every website — search engines, shops, apps — is built on HTML.
             Screen readers and SEO bots also read your HTML, so good markup
             helps everyone.
           </InfoCard>
         </div>
 
-        <SectionCard title="A Short History" icon="📖" iconBg="bg-[var(--primary-soft)]">
+        <SectionCard title="A Short History">
           <div className="relative ml-3 border-l-2 border-[var(--primary)] pl-6 space-y-6">
             <div>
               <span className="text-[11px] font-extrabold tracking-wider text-[var(--accent)]">1989</span>
@@ -84,9 +84,6 @@ export function HtmlBasicsContent() {
     <p>This is my first HTML page.</p>
   </body>
 </html>`}
-          css={`body { font-family: system-ui, sans-serif; max-width: 34rem; margin: 2rem auto; padding: 0 1rem; }
-h1 { color: #f97316; }
-p { color: #444; }`}
         />
 
         <TipCard variant="best">
@@ -123,7 +120,7 @@ p { color: #444; }`}
           describes the page, and a body that holds the visible content.
         </LessonLead>
 
-        <SectionCard title="The Parts of a Page" icon="🧩" iconBg="bg-[var(--primary-soft)]">
+        <SectionCard title="The Parts of a Page">
           <DataTable
             headers={["Part", "Tag", "Purpose"]}
             rows={[
@@ -135,7 +132,7 @@ p { color: #444; }`}
           />
         </SectionCard>
 
-        <SectionCard title="What goes in the head?" icon="🧠" iconBg="bg-[var(--primary-soft)]">
+        <SectionCard title="What goes in the head?">
           <DataTable
             headers={["Tag", "Example", "Role"]}
             rows={[
@@ -171,10 +168,6 @@ p { color: #444; }`}
     </footer>
   </body>
 </html>`}
-          css={`body { font-family: system-ui, sans-serif; max-width: 34rem; margin: 2rem auto; padding: 0 1rem; }
-header { border-bottom: 2px solid #f97316; }
-main p { color: #444; }
-footer { margin-top: 2rem; color: #999; }`}
         />
 
         <TipCard variant="best">
@@ -193,7 +186,7 @@ footer { margin-top: 2rem; color: #999; }`}
           </ul>
         </TipCard>
 
-        <SectionCard title="Every tag in this page, explained" icon="📖" iconBg="bg-[var(--primary-soft)]">
+        <SectionCard title="Every tag in this page, explained">
           <p className="mb-4 text-[13px] leading-relaxed text-[var(--muted)]">
             The portfolio page above is built from <b>12 tags</b> and one special
             entity. Here is what each one does and the rules that go with it.
@@ -270,7 +263,7 @@ footer { margin-top: 2rem; color: #999; }`}
           markup.
         </LessonLead>
 
-        <SectionCard title="Anatomy of an Element" icon="🔬" iconBg="bg-[var(--primary-soft)]">
+        <SectionCard title="Anatomy of an Element">
           <SyntaxBox title="Element Anatomy" lang="html">{`<p class="intro">Hello, world!</p>
 ├─┘   └─────┬─────┘ └────┬────┘ └─┘
 Opening tag  attributes  content  closing tag`}</SyntaxBox>
@@ -285,7 +278,7 @@ Opening tag  attributes  content  closing tag`}</SyntaxBox>
           />
         </SectionCard>
 
-        <SectionCard title="Element Types" icon="📦" iconBg="bg-[var(--primary-soft)]">
+        <SectionCard title="Element Types">
           <DataTable
             headers={["Type", "Example", "Behavior"]}
             rows={[
@@ -305,10 +298,6 @@ Opening tag  attributes  content  closing tag`}</SyntaxBox>
 <p>Line one<br>Line two (br is a void element)</p>
 <img src="https://picsum.photos/seed/html/320/120" alt="Sample image">
 <input placeholder="Void element, no closing tag">`}
-          css={`body { font-family: system-ui, sans-serif; max-width: 32rem; margin: 1.5rem auto; padding: 0 1rem; }
-.box { background: #fff7ed; border: 2px solid #f97316; padding: 12px; border-radius: 8px; font-weight: 700; }
-.hl { background: #ffedd5; padding: 2px 6px; border-radius: 4px; font-weight: 700; }
-input { padding: 8px 12px; border: 2px solid #ddd; border-radius: 8px; margin-top: 10px; }`}
         />
 
         <TipCard variant="best">

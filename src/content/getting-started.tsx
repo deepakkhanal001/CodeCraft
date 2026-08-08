@@ -25,23 +25,23 @@ export function GettingStartedContent() {
         </LessonLead>
 
         <div className="grid gap-4 sm:grid-cols-3">
-          <InfoCard icon="💡" title="What is CSS?">
+          <InfoCard title="What is CSS?">
             <b>CSS</b> stands for <b>Cascading Style Sheets</b>. It describes{" "}
             <i>how</i> HTML elements are displayed on screen, paper or in other
             media. It controls colors, fonts, spacing, layout and animation.
           </InfoCard>
-          <InfoCard icon="🎯" title="Purpose">
+          <InfoCard title="Purpose">
             CSS separates <b>content</b> (HTML) from <b>presentation</b> (style).
             One CSS file can restyle an entire website, keeping code clean, fast
             and easy to maintain.
           </InfoCard>
-          <InfoCard icon="🌍" title="Real-World Use">
+          <InfoCard title="Real-World Use">
             Every website you visit — YouTube, Amazon, Google — uses CSS.
             Designers use it for branding, developers for responsive layouts.
           </InfoCard>
         </div>
 
-        <SectionCard title="A Short History" icon="📖" iconBg="bg-[var(--primary-soft)]">
+        <SectionCard title="A Short History">
           <div className="relative ml-3 border-l-2 border-[var(--primary)] pl-6 space-y-6">
             <div>
               <span className="text-[11px] font-extrabold tracking-wider text-[var(--accent)]">1994</span>
@@ -71,7 +71,7 @@ export function GettingStartedContent() {
           </div>
         </SectionCard>
 
-        <SectionCard title="CSS Versions at a Glance" icon="⚡" iconBg="bg-[var(--info-soft)]">
+        <SectionCard title="CSS Versions at a Glance">
           <DataTable
             headers={["Version", "Year", "Notable features"]}
             rows={[
@@ -83,7 +83,7 @@ export function GettingStartedContent() {
           />
         </SectionCard>
 
-        <SectionCard title="CSS vs HTML" icon="🔧" iconBg="bg-[var(--success-soft)]">
+        <SectionCard title="CSS vs HTML">
           <DataTable
             headers={["", "HTML (Structure)", "CSS (Presentation)"]}
             rows={[
@@ -144,7 +144,7 @@ export function GettingStartedContent() {
           you can read any stylesheet on the internet.
         </LessonLead>
 
-        <SectionCard title="Anatomy of a Rule Set" icon="🎛️" iconBg="bg-[var(--primary-soft)]">
+        <SectionCard title="Anatomy of a Rule Set">
           <SyntaxBox title="Rule Set Anatomy">{`selector {
   property: value;
   property2: value2;
@@ -161,7 +161,7 @@ export function GettingStartedContent() {
           />
         </SectionCard>
 
-        <SectionCard title="Comments in CSS" icon="💬" iconBg="bg-[var(--info-soft)]">
+        <SectionCard title="Comments in CSS">
           <p className="text-sm text-[var(--muted)] mb-2">Comments are ignored by the browser and help humans understand the code.</p>
           <SyntaxBox title="CSS Comment">{`/* This is a single-line comment */
 p {
@@ -232,13 +232,13 @@ p  { font-size: 16px; }
         />
 
         <div className="grid gap-4 sm:grid-cols-3">
-          <InfoCard icon="📝" title="Inline">
+          <InfoCard title="Inline">
             Styles only that element. Write inside <InlineCode>style="..."</InlineCode>. Overrides other methods.
           </InfoCard>
-          <InfoCard icon="📄" title="Internal">
+          <InfoCard title="Internal">
             Styles for the current page only. Lives in a <InlineCode>&lt;style&gt;</InlineCode> block in the head.
           </InfoCard>
-          <InfoCard icon="🌐" title="External">
+          <InfoCard title="External">
             The professional choice: one file for the whole site. Cached by the browser → faster loads.
           </InfoCard>
         </div>

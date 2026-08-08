@@ -22,7 +22,7 @@ export function HtmlSemanticContent() {
           it looks. This is the difference between <InlineCode>&lt;div&gt;</InlineCode> soup and markup that machines understand.
         </LessonLead>
 
-        <SectionCard title="Layout Semantics" icon="🧱" iconBg="bg-[var(--primary-soft)]">
+        <SectionCard title="Layout Semantics">
           <DataTable
             headers={["Element", "Meaning"]}
             rows={[
@@ -37,7 +37,7 @@ export function HtmlSemanticContent() {
           />
         </SectionCard>
 
-        <SectionCard title="Content Semantics" icon="🎯" iconBg="bg-[var(--primary-soft)]">
+        <SectionCard title="Content Semantics">
           <DataTable
             headers={["Element", "Meaning"]}
             rows={[
@@ -78,12 +78,6 @@ export function HtmlSemanticContent() {
 <footer>
   <p>&copy; 2026 My Blog</p>
 </footer>`}
-          css={`body { font-family: system-ui, sans-serif; max-width: 32rem; margin: 1.5rem auto; padding: 0 1rem; }
-header { border-bottom: 2px solid #f97316; padding-bottom: 10px; }
-nav { display: flex; gap: 12px; }
-nav a { color: #f97316; font-weight: 700; }
-aside { background: #fff7ed; padding: 12px; border-radius: 10px; margin-top: 12px; }
-footer { margin-top: 2rem; color: #999; }`}
         />
 
         <TipCard variant="best">
@@ -117,7 +111,7 @@ footer { margin-top: 2rem; color: #999; }`}
           on-page SEO.
         </LessonLead>
 
-        <SectionCard title="SEO Checklist" icon="🔍" iconBg="bg-[var(--primary-soft)]">
+        <SectionCard title="SEO Checklist">
           <DataTable
             headers={["Element", "Why it matters"]}
             rows={[
@@ -188,12 +182,6 @@ footer { margin-top: 2rem; color: #999; }`}
     </footer>
   </body>
 </html>`}
-          css={`body { font-family: system-ui, sans-serif; max-width: 32rem; margin: 0 auto; padding: 0 1rem; }
-nav { display: flex; gap: 14px; padding: 12px 0; }
-nav a { color: #f97316; font-weight: 700; }
-h1 { color: #ea580c; }
-p, li { color: #444; }
-footer { border-top: 1px solid #eee; margin-top: 2rem; padding: 12px 0; color: #999; }`}
         />
 
         <TipCard variant="best">

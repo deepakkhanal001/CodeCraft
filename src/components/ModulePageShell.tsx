@@ -31,16 +31,11 @@ export function ModulePageShell({
   const nextModule =
     currentIdx < modules.length - 1 ? modules[currentIdx + 1] : null;
   const Icon = iconMap[mod.slug];
-  const courseTitle = basePath === "/html" ? "HTML" : "CSS";
 
   return (
     <div className="min-h-screen">
       <Header />
-      <Sidebar
-        modules={modules}
-        basePath={basePath}
-        courseTitle={courseTitle}
-      />
+      <Sidebar modules={modules} basePath={basePath} />
       <main id="main-content" className="pt-16 lg:pl-[280px]">
         {/* Breadcrumb */}
         <nav
@@ -61,10 +56,10 @@ export function ModulePageShell({
         <div className="mx-auto max-w-[var(--content-narrow)] px-6 pb-8 pt-8">
           <div className="mb-4 h-px bg-[var(--border)]" />
 
-          <span className="mb-4 inline-flex items-center gap-2 rounded-full bg-[var(--primary-soft)] px-4 py-1.5 text-xs font-bold uppercase tracking-[0.1em] text-[var(--primary)]">
+          <p className="mb-3 flex items-center gap-2 text-xs font-bold uppercase tracking-[0.12em] text-[var(--primary)]">
             {Icon && <Icon size={14} />}
             Module {mod.num} &middot; {mod.title}
-          </span>
+          </p>
 
           <h1 className="mb-3 text-balance text-3xl font-black tracking-tight text-[var(--text)] sm:text-4xl">
             {mod.title}
@@ -74,20 +69,29 @@ export function ModulePageShell({
             {mod.description}
           </p>
 
-          <div className="flex flex-wrap gap-2">
-            {mod.lessons.map((l) => (
-              <a
-                key={l.id}
-                href={`#${l.id}`}
-                className="group inline-flex items-center gap-1.5 rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3 py-1.5 text-xs font-semibold text-[var(--muted)] transition-all duration-200 hover:border-[var(--primary)]/30 hover:bg-[var(--primary-soft)] hover:text-[var(--primary)] hover:shadow-sm no-underline"
-              >
-                <span className="flex h-5 w-5 items-center justify-center rounded-md bg-[var(--surface2)] text-[9px] font-bold text-[var(--muted2)] transition-colors duration-200 group-hover:bg-[var(--primary-soft)] group-hover:text-[var(--primary)]">
-                  {l.num}
-                </span>
-                {l.title}
-              </a>
-            ))}
-          </div>
+          <nav
+            aria-label="Lessons in this module"
+            className="overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--surface)]"
+          >
+            <div className="border-b border-[var(--border)] bg-[var(--surface2)] px-4 py-2.5 text-[11px] font-bold uppercase tracking-[0.1em] text-[var(--muted2)]">
+              Lessons in this module
+            </div>
+            <ul className="divide-y divide-[var(--border)]">
+              {mod.lessons.map((l) => (
+                <li key={l.id}>
+                  <a
+                    href={`#${l.id}`}
+                    className="flex items-center gap-3 px-4 py-2.5 text-[13px] font-medium text-[var(--text)] no-underline transition-colors duration-150 hover:bg-[var(--primary-soft)] hover:text-[var(--primary)]"
+                  >
+                    <span className="grid h-6 w-6 shrink-0 place-items-center rounded-md bg-[var(--surface2)] text-[10px] font-bold text-[var(--muted2)]">
+                      {l.num}
+                    </span>
+                    {l.title}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
         </div>
 
         {/* Lesson Content */}

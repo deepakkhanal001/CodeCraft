@@ -22,7 +22,7 @@ export function ComponentsContent() {
           layout.
         </LessonLead>
 
-        <SectionCard title="List Properties" icon="📋" iconBg="bg-[var(--primary-soft)]">
+        <SectionCard title="List Properties">
           <DataTable
             headers={["Property", "Values", "Effect"]}
             rows={[
@@ -64,7 +64,7 @@ export function ComponentsContent() {
           HTML table into something clean and easy to scan.
         </LessonLead>
 
-        <SectionCard title="Table Properties" icon="📊" iconBg="bg-[var(--primary-soft)]">
+        <SectionCard title="Table Properties">
           <DataTable
             headers={["Property", "Effect"]}
             rows={[
@@ -106,7 +106,7 @@ export function ComponentsContent() {
           guide users and reduce errors.
         </LessonLead>
 
-        <SectionCard title="Key Form Selectors" icon="📝" iconBg="bg-[var(--primary-soft)]">
+        <SectionCard title="Key Form Selectors">
           <DataTable
             headers={["Selector", "Targets"]}
             rows={[
@@ -152,7 +152,7 @@ button[type="submit"] { width: 100%; height: 44px; border: none; border-radius: 
           respond across screen sizes.
         </LessonLead>
 
-        <SectionCard title="Key Image Properties" icon="🖼️" iconBg="bg-[var(--primary-soft)]">
+        <SectionCard title="Key Image Properties">
           <DataTable
             headers={["Property", "Values", "Effect"]}
             rows={[

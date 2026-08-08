@@ -236,7 +236,7 @@ export function HtmlProjectsContent() {
           Common HTML interview questions and how to answer them confidently.
         </LessonLead>
 
-        <SectionCard title="Must-Know Questions" icon="🎯" iconBg="bg-[var(--primary-soft)]">
+        <SectionCard title="Must-Know Questions">
           <div className="space-y-4">
             {[
               { q: "What is the difference between HTML and HTML5?", a: "HTML5 adds semantic tags (<header>, <main>, <article>), native audio/video, canvas, form validation, and better media support." },
@@ -270,7 +270,7 @@ export function HtmlProjectsContent() {
           Quick reference guides for the most commonly used HTML tags.
         </LessonLead>
 
-        <SectionCard title="Document & Structure" icon="📄" iconBg="bg-[var(--primary-soft)]">
+        <SectionCard title="Document & Structure">
           <div className="grid gap-2 sm:grid-cols-2 text-sm">
             {[
               ["<!DOCTYPE html>", "HTML5 doctype"],
@@ -290,7 +290,7 @@ export function HtmlProjectsContent() {
           </div>
         </SectionCard>
 
-        <SectionCard title="Content & Media" icon="📦" iconBg="bg-[var(--primary-soft)]">
+        <SectionCard title="Content & Media">
           <div className="grid gap-2 sm:grid-cols-2 text-sm">
             {[
               ["<a href=\"\">", "Link"],
@@ -310,7 +310,7 @@ export function HtmlProjectsContent() {
           </div>
         </SectionCard>
 
-        <SectionCard title="Forms & Semantics" icon="🧩" iconBg="bg-[var(--primary-soft)]">
+        <SectionCard title="Forms & Semantics">
           <div className="grid gap-2 sm:grid-cols-2 text-sm">
             {[
               ["<form action method>", "Form container"],

@@ -22,7 +22,7 @@ export function HtmlAdvancedContent() {
           payment widget — without leaving your site.
         </LessonLead>
 
-        <SectionCard title="Iframe Attributes" icon="🖼️" iconBg="bg-[var(--primary-soft)]">
+        <SectionCard title="Iframe Attributes">
           <DataTable
             headers={["Attribute", "Example", "Purpose"]}
             rows={[
@@ -37,7 +37,7 @@ export function HtmlAdvancedContent() {
           />
         </SectionCard>
 
-        <SectionCard title="Safe Embedding" icon="🔐" iconBg="bg-[var(--primary-soft)]">
+        <SectionCard title="Safe Embedding">
           <p className="text-sm text-[var(--muted)] mb-3">
             Never embed untrusted content without <InlineCode>sandbox</InlineCode>. Start with the most restrictive value and add permissions only as needed.
           </p>
@@ -70,8 +70,6 @@ export function HtmlAdvancedContent() {
   title="Embedded map"
   allowfullscreen
 ></iframe>`}
-          css={`body { font-family: system-ui, sans-serif; max-width: 32rem; margin: 1.5rem auto; padding: 0 1rem; }
-iframe { display: block; margin-bottom: 14px; border-radius: 10px; max-width: 100%; border: 0; }`}
         />
 
         <TipCard variant="best">
@@ -104,7 +102,7 @@ iframe { display: block; margin-bottom: 14px; border-radius: 10px; max-width: 10
           entities let you safely display reserved characters.
         </LessonLead>
 
-        <SectionCard title="Common Meta Tags" icon="🏷️" iconBg="bg-[var(--primary-soft)]">
+        <SectionCard title="Common Meta Tags">
           <DataTable
             headers={["Meta tag", "Purpose"]}
             rows={[
@@ -119,7 +117,7 @@ iframe { display: block; margin-bottom: 14px; border-radius: 10px; max-width: 10
           />
         </SectionCard>
 
-        <SectionCard title="Useful HTML Entities" icon="🔤" iconBg="bg-[var(--primary-soft)]">
+        <SectionCard title="Useful HTML Entities">
           <DataTable
             headers={["Character", "Entity", "Result"]}
             rows={[
@@ -143,9 +141,6 @@ iframe { display: block; margin-bottom: 14px; border-radius: 10px; max-width: 10
 <p>Price: Rs. 499 &middot; Old price: &lt;s&gt;Rs. 599&lt;/s&gt;</p>
 <p>The symbol &amp; in a filename must be escaped as &amp;amp;.</p>
 <p>&copy; 2026 CSS Master &mdash; Learn HTML &amp; CSS.</p>`}
-          css={`body { font-family: system-ui, sans-serif; max-width: 30rem; margin: 1.5rem auto; padding: 0 1rem; }
-p { color: #444; line-height: 1.7; }
-s { color: #999; }`}
         />
 
         <TipCard variant="best">
@@ -174,7 +169,7 @@ s { color: #999; }`}
           JavaScript libraries — dialogs, details, progress bars, and more.
         </LessonLead>
 
-        <SectionCard title="Built-in HTML5 Widgets" icon="🧰" iconBg="bg-[var(--primary-soft)]">
+        <SectionCard title="Built-in HTML5 Widgets">
           <DataTable
             headers={["Element", "What it does"]}
             rows={[
@@ -211,13 +206,6 @@ s { color: #999; }`}
 </datalist>
 
 <p contenteditable="true">Click this paragraph and type to edit it inline.</p>`}
-          css={`body { font-family: system-ui, sans-serif; max-width: 30rem; margin: 1.5rem auto; padding: 0 1rem; }
-details { background: #fff7ed; border: 2px solid #fed7aa; border-radius: 10px; padding: 12px; margin-bottom: 14px; }
-summary { font-weight: 800; color: #ea580c; cursor: pointer; }
-progress { width: 100%; height: 12px; }
-[contenteditable] { border: 1px dashed #f97316; border-radius: 8px; padding: 10px; margin-top: 14px; color: #444; }
-label { font-weight: 700; font-size: 0.9rem; color: #444; }
-input[list] { width: 100%; padding: 9px; border: 2px solid #ddd; border-radius: 8px; }`}
         />
 
         <TipCard variant="best">

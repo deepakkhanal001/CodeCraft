@@ -5,21 +5,7 @@ import { Sidebar } from "@/components/Sidebar";
 import { HeroVisual } from "@/components/HeroVisual";
 import { modules, moduleIconMap } from "@/data/modules";
 import { htmlModules, htmlIconMap } from "@/data/html-modules";
-import {
-  ArrowRight,
-  Play,
-  BookOpen,
-  MonitorPlay,
-  FolderKanban,
-  ListChecks,
-} from "lucide-react";
-
-const stats = [
-  { value: "60", label: "Lessons", Icon: BookOpen },
-  { value: "100+", label: "Live Examples", Icon: MonitorPlay },
-  { value: "14", label: "Mini Projects", Icon: FolderKanban },
-  { value: "230+", label: "Practice Tasks", Icon: ListChecks },
-];
+import { ArrowRight, Play } from "lucide-react";
 
 function ModuleCard({
   slug,
@@ -43,15 +29,15 @@ function ModuleCard({
     <Link
       key={slug}
       href={href}
-      className="group flex h-full flex-col rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 shadow-sm transition-all duration-200 hover:-translate-y-1 hover:border-[var(--primary)]/30 hover:shadow-lg no-underline"
+      className="group flex h-full flex-col rounded-xl border border-[var(--border)] bg-[var(--surface)] p-6 no-underline transition-all duration-200 hover:border-[var(--border-strong)] hover:shadow-md"
     >
       <div className="mb-4 flex items-center gap-3.5">
-        <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-[var(--primary-soft)] text-[var(--primary)] transition-colors duration-200 group-hover:bg-[var(--primary)]/10">
-          {Icon && <Icon size={20} />}
+        <span className="grid h-11 w-11 shrink-0 place-items-center rounded-lg bg-[var(--primary-soft)] text-[var(--primary)]">
+          {Icon && <Icon size={18} />}
         </span>
         <div>
-          <span className="block text-[10px] font-bold uppercase tracking-[0.12em] text-[var(--primary)]">
-            Module {num}
+          <span className="block text-[11px] font-semibold text-[var(--muted2)]">
+            Module {num} &middot; {lessons.length} lessons
           </span>
           <span className="block text-base font-bold text-[var(--text)]">
             {title}
@@ -59,20 +45,9 @@ function ModuleCard({
         </div>
       </div>
 
-      <p className="mb-4 flex-1 text-[13px] leading-relaxed text-[var(--text)]/70">
+      <p className="flex-1 text-[13px] leading-relaxed text-[var(--muted)]">
         {description}
       </p>
-
-      <div className="mt-auto flex flex-wrap gap-1.5">
-        {lessons.map((l) => (
-          <span
-            key={l.id}
-            className="rounded-lg bg-[var(--surface2)] px-2.5 py-1 text-[11px] font-semibold text-[var(--muted2)] transition-colors duration-200 group-hover:bg-[var(--primary-soft)] group-hover:text-[var(--primary)]"
-          >
-            {l.chapter}. {l.title}
-          </span>
-        ))}
-      </div>
     </Link>
   );
 }
@@ -105,26 +80,7 @@ export default function HomePage() {
                 task.
               </p>
 
-              <div className="mb-10 flex flex-wrap items-center justify-center gap-3 lg:justify-start">
-              {stats.map(({ value, label, Icon }) => (
-                <div
-                  key={label}
-                  className="flex items-center gap-2.5 rounded-xl border border-[var(--border)] bg-[var(--surface2)] px-4 py-2.5"
-                >
-                  <span className="grid h-7 w-7 shrink-0 place-items-center rounded-lg bg-[var(--surface)] text-[var(--muted)]">
-                    <Icon size={14} />
-                  </span>
-                  <span className="text-sm font-bold text-[var(--text)]">
-                    {value}
-                  </span>
-                  <span className="text-[13px] text-[var(--muted)]">
-                    {label}
-                  </span>
-                </div>
-              ))}
-            </div>
-
-            <div className="flex flex-wrap items-center justify-center gap-3 lg:justify-start">
+              <div className="flex flex-wrap items-center justify-center gap-3 lg:justify-start">
               <Link
                 href="/module/getting-started"
                 className="btn btn-primary btn-lg"
@@ -156,10 +112,7 @@ export default function HomePage() {
         <section className="border-t border-[var(--border)] bg-[var(--surface2)]/50">
           <div className="mx-auto max-w-[var(--content-narrow)] px-6 py-12 sm:py-16">
             <div className="mb-8 text-center sm:text-left">
-              <span className="mb-2 inline-block text-xs font-bold uppercase tracking-[0.12em] text-[var(--primary)]">
-                Start Here
-              </span>
-              <h2 className="mb-2 text-2xl font-black tracking-tight text-[var(--text)] sm:text-3xl">
+              <h2 className="mb-3 text-2xl font-black tracking-tight text-[var(--text)] sm:text-3xl">
                 HTML Course Modules
               </h2>
               <p className="text-[var(--muted)]">
@@ -195,10 +148,7 @@ export default function HomePage() {
         {/* CSS Module Cards */}
         <section className="mx-auto max-w-[var(--content-narrow)] px-6 py-12 sm:py-16">
           <div className="mb-8 text-center sm:text-left">
-            <span className="mb-2 inline-block text-xs font-bold uppercase tracking-[0.12em] text-[var(--primary)]">
-              Curriculum
-            </span>
-            <h2 className="mb-2 text-2xl font-black tracking-tight text-[var(--text)] sm:text-3xl">
+            <h2 className="mb-3 text-2xl font-black tracking-tight text-[var(--text)] sm:text-3xl">
               CSS Course Modules
             </h2>
             <p className="text-[var(--muted)]">

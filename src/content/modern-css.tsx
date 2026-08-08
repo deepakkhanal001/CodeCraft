@@ -23,7 +23,7 @@ export function ModernCSSContent() {
           images, and media queries.
         </LessonLead>
 
-        <SectionCard title="Media Query Breakpoints" icon="📱" iconBg="bg-[var(--primary-soft)]">
+        <SectionCard title="Media Query Breakpoints">
           <DataTable
             headers={["Breakpoint", "Width", "Target"]}
             rows={[
@@ -152,7 +152,7 @@ export function ModernCSSContent() {
           gradients, transform elements, and more.
         </LessonLead>
 
-        <SectionCard title="Essential CSS Functions" icon="⚙️" iconBg="bg-[var(--primary-soft)]">
+        <SectionCard title="Essential CSS Functions">
           <DataTable
             headers={["Function", "Example", "Purpose"]}
             rows={[

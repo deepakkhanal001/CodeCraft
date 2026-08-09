@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { Heart, Code2 } from "lucide-react";
 
 const linkClass =
   "inline-flex items-center gap-1 text-[13px] text-[var(--muted)] transition-colors duration-200 hover:text-[var(--primary)] no-underline";
@@ -140,20 +139,9 @@ export function Footer() {
             </div>
           </div>
 
-          <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-[var(--border)] pt-6 sm:flex-row">
-            <p className="flex items-center gap-1.5 text-xs text-[var(--muted2)]">
-              Built with
-              <Code2 size={12} className="text-[var(--primary)]" />
-              Next.js
-              <span className="mx-1 text-[var(--border)]">&middot;</span>
-              <span className="font-bold text-[var(--text)]">
-                Deepak Khanal
-              </span>
-              &middot; Birtamode, Jhapa, Nepal
-            </p>
-            <p className="flex items-center gap-1.5 text-xs text-[var(--muted2)]">
-              Made with <Heart size={11} className="text-[var(--danger)]" /> for
-              students, by a student.
+          <div className="mt-12 border-t border-[var(--border)] pt-6 text-center">
+            <p className="text-xs font-semibold text-[var(--muted2)]">
+              &copy; 2026 CodeCraft
             </p>
           </div>
         </div>

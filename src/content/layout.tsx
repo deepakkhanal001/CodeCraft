@@ -131,16 +131,27 @@ export function LayoutContent() {
           to its normal position.
         </LessonLead>
 
-        <DataTable
-          headers={["Value", "Behavior", "Use case"]}
-          rows={[
-            [<InlineCode>static</InlineCode>, "Default — normal flow", "Most elements"],
-            [<InlineCode>relative</InlineCode>, "Offset from normal position", "Positioning context for absolute children"],
-            [<InlineCode>absolute</InlineCode>, "Relative to nearest positioned ancestor", "Tooltips, dropdowns, overlays"],
-            [<InlineCode>fixed</InlineCode>, "Relative to viewport", "Sticky headers, back-to-top buttons"],
-            [<InlineCode>sticky</InlineCode>, "Fixed until threshold, then sticks", "Table headers, nav bars"],
-          ]}
-        />
+        <SectionCard title="Positioning Reference">
+          <DataTable
+            codeColumns={[0, 4]}
+            headers={["Value", "Reference", "Flow effect", "Common use", "Example"]}
+            rows={[
+              [<b>static</b>, "Normal document flow", "Stays in flow", "Default; most elements", <InlineCode>position: static</InlineCode>],
+              [<b>relative</b>, "Its normal position", "Stays in flow, offset visually", "Anchor for absolute children", <InlineCode>position: relative</InlineCode>],
+              [<b>absolute</b>, "Nearest positioned ancestor", "Removed from flow", "Tooltips, dropdowns, overlays", <InlineCode>position: absolute</InlineCode>],
+              [<b>fixed</b>, "The viewport", "Removed from flow", "Sticky headers, back-to-top", <InlineCode>position: fixed</InlineCode>],
+              [<b>sticky</b>, "Its scroll container", "In flow, then sticks at a threshold", "Nav bars, table headers", <InlineCode>position: sticky</InlineCode>],
+            ]}
+          />
+          <div className="mt-4 rounded-xl border border-[var(--border)] bg-[var(--surface2)]/50 p-4 text-sm leading-relaxed text-[var(--text-secondary)]">
+            <p className="mb-1.5 font-bold text-[var(--text)]">Quick rule of thumb</p>
+            <ul className="list-disc space-y-1 pl-5">
+              <li>Want an element offset without leaving flow? Use <InlineCode>relative</InlineCode>.</li>
+              <li>Want it pinned to a parent? Make the parent <InlineCode>relative</InlineCode>, the child <InlineCode>absolute</InlineCode>.</li>
+              <li>Want it pinned to the screen? <InlineCode>fixed</InlineCode>. Want it to scroll until a point, then pin? <InlineCode>sticky</InlineCode>.</li>
+            </ul>
+          </div>
+        </SectionCard>
 
         <CodeBlock
           index={12}
@@ -179,19 +190,45 @@ export function LayoutContent() {
           aligns items along a single axis (row or column).
         </LessonLead>
 
-        <DataTable
-          headers={["Property", "Values", "Effect"]}
-          rows={[
-            [<InlineCode>display: flex</InlineCode>, "—", "Activates flexbox on container"],
-            [<InlineCode>flex-direction</InlineCode>, <InlineCode>row | column | row-reverse | column-reverse</InlineCode>, "Main axis direction"],
-            [<InlineCode>justify-content</InlineCode>, <InlineCode>flex-start | center | space-between | space-around | space-evenly</InlineCode>, "Main axis alignment"],
-            [<InlineCode>align-items</InlineCode>, <InlineCode>flex-start | center | stretch | flex-end | baseline</InlineCode>, "Cross axis alignment"],
-            [<InlineCode>flex-wrap</InlineCode>, <InlineCode>nowrap | wrap</InlineCode>, "Allow items to wrap"],
-            [<InlineCode>gap</InlineCode>, <InlineCode>10px, 1rem</InlineCode>, "Space between items"],
-            [<><InlineCode>flex</InlineCode> (child)</>, <InlineCode>1, 2, auto, none</InlineCode>, "Grow/shrink ratio"],
-            [<InlineCode>align-self</InlineCode>, <InlineCode>auto | flex-start | center | flex-end</InlineCode>, "Override parent's align-items"],
-          ]}
-        />
+        <SectionCard title="Flexbox Container Properties">
+          <p className="text-sm text-[var(--muted)] mb-3">
+            Applied to the parent element that has <InlineCode>display: flex</InlineCode>.
+          </p>
+          <DataTable
+            codeColumns={[0, 1]}
+            headers={["Property", "Values", "Effect"]}
+            rows={[
+              ["display", "flex | inline-flex", "Activates flexbox on the container"],
+              ["flex-direction", "row | column | row-reverse | column-reverse", "Sets the main axis direction"],
+              ["flex-wrap", "nowrap | wrap | wrap-reverse", "Allow items to wrap to new lines"],
+              ["flex-flow", "row wrap | column nowrap", "Shorthand for direction + wrap"],
+              ["justify-content", "flex-start | center | flex-end | space-between | space-around | space-evenly", "Main axis alignment"],
+              ["align-items", "flex-start | center | flex-end | stretch | baseline", "Cross axis alignment"],
+              ["align-content", "flex-start | center | flex-end | space-between | stretch", "Cross axis alignment of wrapped lines"],
+              ["gap", "10px | 1rem 2rem", "Space between rows and columns"],
+              ["row-gap", "10px", "Space between wrapped lines"],
+              ["column-gap", "10px", "Space between items in a row"],
+            ]}
+          />
+        </SectionCard>
+
+        <SectionCard title="Flexbox Item Properties">
+          <p className="text-sm text-[var(--muted)] mb-3">
+            Applied to the children of a flex container.
+          </p>
+          <DataTable
+            codeColumns={[0, 1]}
+            headers={["Property", "Values", "Effect"]}
+            rows={[
+              ["order", "0 | 1 | -1 | any integer", "Change visual order (default 0)"],
+              ["flex-grow", "0 | 1 | 2 | any number", "How much leftover space an item absorbs"],
+              ["flex-shrink", "1 | 0 | any number", "How much an item shrinks when space is tight"],
+              ["flex-basis", "auto | 200px | 30%", "Item's starting size before growing/shrinking"],
+              ["flex", "1 | 1 0 auto | none", "Shorthand for grow / shrink / basis"],
+              ["align-self", "auto | flex-start | center | flex-end | stretch", "Override the container's align-items"],
+            ]}
+          />
+        </SectionCard>
 
         <CodeBlock
           index={13}
@@ -230,17 +267,42 @@ export function LayoutContent() {
           columns simultaneously — perfect for page layouts and complex designs.
         </LessonLead>
 
-        <DataTable
-          headers={["Property", "Values", "Effect"]}
-          rows={[
-            [<InlineCode>display: grid</InlineCode>, "—", "Activates grid on container"],
-            [<InlineCode>grid-template-columns</InlineCode>, <InlineCode>1fr 2fr, repeat(3, 1fr), auto</InlineCode>, "Column track sizes"],
-            [<InlineCode>grid-template-rows</InlineCode>, <InlineCode>auto, 100px, 1fr</InlineCode>, "Row track sizes"],
-            [<InlineCode>gap</InlineCode>, <InlineCode>10px, 1rem 2rem</InlineCode>, "Row and column gaps"],
-            [<><InlineCode>grid-column</InlineCode> (child)</>, <InlineCode>span 2, 1 / 3</InlineCode>, "How many columns to span"],
-            [<><InlineCode>grid-row</InlineCode> (child)</>, <InlineCode>span 2</InlineCode>, "How many rows to span"],
-          ]}
-        />
+        <SectionCard title="Grid Reference">
+          <p className="text-sm text-[var(--muted)] mb-3">
+            Container properties define the tracks; item properties place
+            elements on them.
+          </p>
+          <DataTable
+            codeColumns={[0, 1]}
+            headers={["Property", "Values", "Effect"]}
+            rows={[
+              ["display", "grid | inline-grid", "Activates grid on the container"],
+              ["grid-template-columns", "1fr 2fr | repeat(3, 1fr) | auto | 200px 1fr", "Column track sizes"],
+              ["grid-template-rows", "auto | 100px | 1fr | minmax(80px, auto)", "Row track sizes"],
+              ["grid-template-areas", '"header header" "sidebar main" "footer footer"', "Name layout regions for visual mapping"],
+              ["gap / row-gap / column-gap", "10px | 1rem 2rem", "Space between tracks"],
+              ["justify-items", "start | center | end | stretch", "Align items inside their cell (row axis)"],
+              ["align-items", "start | center | end | stretch", "Align items inside their cell (column axis)"],
+              ["place-items", "center | start end", "Shorthand for align-items + justify-items"],
+              ["justify-content", "start | center | end | space-between | space-evenly", "Align the whole grid when tracks are smaller than container"],
+              ["align-content", "start | center | end | space-between", "Align the grid vertically when there is free space"],
+              ["place-content", "center | start end", "Shorthand for align-content + justify-content"],
+              ["grid-column", "span 2 | 1 / 3 | 2 / -1", "Item: which columns to span or start/end"],
+              ["grid-column-start / grid-column-end", "1 | span 2 | auto", "Item: individual column edges"],
+              ["grid-row", "span 2 | 1 / 3", "Item: which rows to span or start/end"],
+              ["grid-row-start / grid-row-end", "1 | span 2 | auto", "Item: individual row edges"],
+              ["grid-area", "header | 1 / 1 / 3 / 3", "Item: assign a named area or four edges"],
+            ]}
+          />
+          <div className="mt-4 rounded-xl border border-[var(--border)] bg-[var(--surface2)]/50 p-4 text-sm leading-relaxed text-[var(--text-secondary)]">
+            <p className="mb-1.5 font-bold text-[var(--text)]">Responsive tricks</p>
+            <ul className="list-disc space-y-1 pl-5">
+              <li><InlineCode>repeat(auto-fit, minmax(200px, 1fr))</InlineCode> — columns that wrap automatically to fit the width.</li>
+              <li><InlineCode>repeat(auto-fill, ...)</InlineCode> — like auto-fit but keeps empty tracks, so it preserves column count.</li>
+              <li><InlineCode>minmax(200px, 1fr)</InlineCode> — a track that never drops below 200px but can grow to fill space.</li>
+            </ul>
+          </div>
+        </SectionCard>
 
         <CodeBlock
           index={14}

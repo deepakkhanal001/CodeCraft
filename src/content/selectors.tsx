@@ -113,17 +113,63 @@ export function SelectorsContent() {
 .menu li.active { background: #4f46e5; color: #fff; font-weight: 700; }`}
         />
 
-        <SectionCard title="Specificity (why some rules win)">
-          <p className="text-sm text-[var(--muted)] mb-3">When two rules target the same element, the more specific selector wins.</p>
+        <SectionCard title="Selectors Reference — Full List">
+          <p className="text-sm text-[var(--muted)] mb-3">
+            Every selector you need, from universal to modern relational
+            selectors. Specificity is shown as
+            <InlineCode>ID-class-element</InlineCode>.
+          </p>
           <DataTable
-            headers={["Selector type", "Points", "Example"]}
+            filterable
+            filterPlaceholder="Filter selectors (e.g. sibling, :has, attribute)"
+            caption="CSS selector reference"
+            codeColumns={[1, 3]}
+            headers={["Selector", "Syntax", "What it selects", "Example", "Specificity", "Practical use"]}
             rows={[
-              ["Type / pseudo-element", <InlineCode>0-0-1</InlineCode>, <InlineCode>p, ::before</InlineCode>],
-              ["Class / pseudo-class / attribute", <InlineCode>0-1-0</InlineCode>, <InlineCode>.card, :hover, [type]</InlineCode>],
-              ["ID", <InlineCode>1-0-0</InlineCode>, <InlineCode>#header</InlineCode>],
-              ["Inline style", <InlineCode>1-0-0-0</InlineCode>, 'style="..."'],
+              ["Universal", "*", "Every element", "* { box-sizing: border-box; }", "0-0-0", "Global resets and defaults"],
+              ["Element (type)", "element", "All elements of that tag", "p { line-height: 1.6; }", "0-0-1", "Base styles for HTML tags"],
+              ["Class", ".name", "Elements with that class", ".card { border-radius: 12px; }", "0-1-0", "Reusable components"],
+              ["ID", "#name", "The single element with that id", "#logo { width: 40px; }", "1-0-0", "Unique page anchors"],
+              ["Grouping", "a, b, c", "Any selector in the list", "h1, h2 { color: #1f2937; }", "each in the list", "Share one rule across selectors"],
+              ["Descendant", "a b", "Any b inside a", "nav a { text-decoration: none; }", "0-0-2", "Scope styles to a section"],
+              ["Child", "a > b", "Direct child b of a", "ul > li { margin: 0; }", "0-0-2", "Style only top-level items"],
+              ["Adjacent sibling", "a + b", "b immediately after a", "h2 + p { margin-top: 0; }", "0-0-2", "Space right under headings"],
+              ["General sibling", "a ~ b", "Any b after a", "h2 ~ p { color: #6b7280; }", "0-0-2", "Style all following siblings"],
+              ["Attribute", "[attr]", "Elements having the attribute", "[disabled] { opacity: 0.5; }", "0-1-0", "Style by presence or value"],
+              ["Pseudo-class", ":state", "Element in a particular state", "a:hover { color: #7c3aed; }", "0-1-0", "Interactions and positions"],
+              ["Pseudo-element", "::part", "A part of the element", "p::first-line { font-weight: 700; }", "0-0-1", "Decorative parts of text"],
+              [":is()", ":is(a, b)", "Matches a or b", ":is(h1, h2) { letter-spacing: -0.01em; }", "most specific argument", "Group selectors, keep readability"],
+              [":where()", ":where(a, b)", "Matches a or b at zero specificity", ":where(.card, .panel) { padding: 16px; }", "0-0-0", "Easily-overridable base styles"],
+              [":not()", ":not(sel)", "Everything except sel", "input:not([type='checkbox']) { display: block; }", "most specific argument", "Exclude a subset"],
+              [":has()", ":has(sel)", "An element that contains sel", "figure:has(figcaption) { padding: 12px; }", "most specific argument", "Style a parent based on its children"],
             ]}
           />
+        </SectionCard>
+
+        <SectionCard title="Specificity (why some rules win)">
+          <p className="text-sm text-[var(--muted)] mb-3">When two rules target the same element, the more specific selector wins. Specificity is written as four numbers: <InlineCode>inline</InlineCode>-<InlineCode>ID</InlineCode>-<InlineCode>class</InlineCode>-<InlineCode>element</InlineCode>.</p>
+          <DataTable
+            headers={["Selector type", "Specificity", "Example", "Notes"]}
+            rows={[
+              [<b>Inline style</b>, <InlineCode>1-0-0-0</InlineCode>, <InlineCode>style="color: red"</InlineCode>, "Wins over every stylesheet rule"],
+              [<b>ID</b>, <InlineCode>0-1-0-0</InlineCode>, <InlineCode>#header</InlineCode>, "One per page; best used for anchors"],
+              [<b>Class</b>, <InlineCode>0-0-1-0</InlineCode>, <InlineCode>.card</InlineCode>, "The workhorse for components"],
+              [<b>Attribute</b>, <InlineCode>0-0-1-0</InlineCode>, <InlineCode>[type="text"]</InlineCode>, "Counts the same as a class"],
+              [<b>Pseudo-class</b>, <InlineCode>0-0-1-0</InlineCode>, <InlineCode>:hover</InlineCode>, "Counts the same as a class"],
+              [<b>Element</b>, <InlineCode>0-0-0-1</InlineCode>, <InlineCode>p</InlineCode>, "Base element styles"],
+              [<b>Pseudo-element</b>, <InlineCode>0-0-0-1</InlineCode>, <InlineCode>::before</InlineCode>, "Counts the same as an element"],
+              [<b>Universal</b>, <InlineCode>0-0-0-0</InlineCode>, <InlineCode>*</InlineCode>, "Zero specificity; never wins alone"],
+            ]}
+          />
+          <div className="mt-4 rounded-xl border border-[var(--border)] bg-[var(--surface2)]/50 p-4 text-sm leading-relaxed text-[var(--text-secondary)]">
+            <p className="mb-2 font-bold text-[var(--text)]">Which rule wins?</p>
+            <ul className="list-disc space-y-1.5 pl-5">
+              <li><InlineCode>.card</InlineCode> <b>beats</b> <InlineCode>div</InlineCode> — a class outranks an element.</li>
+              <li><InlineCode>#header .nav a</InlineCode> <b>beats</b> <InlineCode>.nav a</InlineCode> — an ID outranks any number of classes.</li>
+              <li>Ties are broken by <b>source order</b>: the last rule in the stylesheet wins.</li>
+              <li><InlineCode>!important</InlineCode> jumps to the front, but only beats another <InlineCode>!important</InlineCode> with higher specificity.</li>
+            </ul>
+          </div>
         </SectionCard>
 
         <TipCard variant="best">
@@ -250,6 +296,57 @@ export function SelectorsContent() {
               [<InlineCode>vh</InlineCode>, "Viewport height", "Hero sections (100vh)"],
               [<InlineCode>vmin / vmax</InlineCode>, "Smaller / larger viewport edge", "Perfect squares, adaptive type"],
               [<InlineCode>ch</InlineCode>, 'Width of "0"', "Reading line-length limits"],
+            ]}
+          />
+        </SectionCard>
+
+        <SectionCard title="CSS Values Reference">
+          <p className="text-sm text-[var(--muted)] mb-3">
+            Every value you assign to a property has a type. Knowing the type
+            tells you what the browser will accept.
+          </p>
+          <DataTable
+            codeColumns={[0]}
+            headers={["Value type", "What it is", "Examples"]}
+            rows={[
+              ["length", "A distance in space", "10px, 1.5rem, 2em, 5vh, 40ch"],
+              ["percentage", "A fraction of the parent", "50%, 100%, 12.5%"],
+              ["color", "A color value", "red, #ff5733, rgb(79,70,229), hsl(12 100% 60%), currentColor"],
+              ["number", "A unitless number", "1, 1.5 (line-height), 0.5 (opacity)"],
+              ["integer", "A whole number", "3 (z-index), 2 (order), 5 (columns)"],
+              ["angle", "A rotation amount", "45deg, 0.5turn, 1rad, 100grad"],
+              ["time", "A duration", "0.3s, 500ms (transitions and animations)"],
+              ["frequency", "A sound frequency", "15Hz, 1kHz (used in some speech media)"],
+              ["resolution", "Dots per unit", "96dpi, 2x (in media queries)"],
+              ["keyword", "A named value", "bold, center, auto, inherit, none"],
+              ["function", "A computed value", "calc(), clamp(), var(), minmax(), url()"],
+            ]}
+          />
+        </SectionCard>
+
+        <SectionCard title="Unit Comparison at a Glance">
+          <p className="text-sm text-[var(--muted)] mb-3">
+            Which unit when? This is the cheat sheet to pick the right one.
+          </p>
+          <DataTable
+            codeColumns={[0]}
+            headers={["Unit", "Type", "Based on", "Example", "Best use"]}
+            rows={[
+              ["px", "Absolute", "1/96 inch", "16px", "Precise UI sizes, borders, shadows"],
+              ["%", "Relative", "Parent element", "width: 50%", "Fluid layout widths and heights"],
+              ["em", "Relative", "Parent font-size", "padding: 1.5em", "Spacing that scales with its text"],
+              ["rem", "Relative", "Root (html) font-size", "font-size: 1.25rem", "Page-wide consistent font sizes"],
+              ["vw", "Relative", "1% of viewport width", "100vw", "Full-width sections"],
+              ["vh", "Relative", "1% of viewport height", "100vh", "Full-height hero sections"],
+              ["vmin", "Relative", "Smaller viewport edge", "50vmin", "Perfect squares on any screen"],
+              ["vmax", "Relative", "Larger viewport edge", "50vmax", "Adaptive typography"],
+              ["ch", "Relative", "Width of the '0' glyph", "max-width: 60ch", "Cap reading line length"],
+              ["ex", "Relative", "Height of the 'x' glyph", "2ex", "Rare; glyph-based sizing"],
+              ["cm", "Absolute", "1cm ≈ 37.8px", "2cm", "Print layouts"],
+              ["mm", "Absolute", "1mm ≈ 3.78px", "10mm", "Print layouts"],
+              ["in", "Absolute", "1in = 96px", "1in", "Print layouts"],
+              ["pt", "Absolute", "1pt ≈ 1.33px", "12pt", "Print fonts"],
+              ["pc", "Absolute", "1pc = 12pt", "1pc", "Print layouts"],
             ]}
           />
         </SectionCard>

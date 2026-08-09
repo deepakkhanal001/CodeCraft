@@ -36,6 +36,28 @@ export function ModernCSSContent() {
           />
         </SectionCard>
 
+        <SectionCard title="Responsive CSS Reference">
+          <p className="text-sm text-[var(--muted)] mb-3">
+            The tools that make a layout adapt, and when to reach for each one.
+            Choose the technique that fits the situation — don&rsquo;t add
+            breakpoints for every screen size.
+          </p>
+          <DataTable
+            codeColumns={[2]}
+            headers={["Technique", "What it does", "Example"]}
+            rows={[
+              ["Media queries", "Apply styles only when a condition is true", "@media (min-width: 768px) { ... }"],
+              ["Mobile-first", "Write base styles for small screens, then enhance", "Base = mobile; @media (min-width) adds layout"],
+              ["Breakpoints", "Widths where the layout intentionally changes", "640 / 768 / 1024 / 1280px — only where needed"],
+              ["Fluid sizing", "Values that scale smoothly with the viewport", "font-size: clamp(1rem, 2vw, 2rem)"],
+              ["clamp()", "A value with a min, a preferred, and a max", "clamp(200px, 50%, 400px)"],
+              ["Responsive units", "Units that follow the viewport or font", "%, vw, vh, rem, ch"],
+              ["Responsive images", "Images that never overflow their container", "img { max-width: 100%; height: auto; }"],
+              ["Flexible layouts", "Layouts that reorganize by available space", "grid-template-columns: repeat(auto-fit, minmax(240px, 1fr))"],
+            ]}
+          />
+        </SectionCard>
+
         <SyntaxBox title="Media Query Syntax">{`/* Mobile first — base styles are for mobile */
 .container {
   padding: 16px;
@@ -154,18 +176,19 @@ export function ModernCSSContent() {
 
         <SectionCard title="Essential CSS Functions">
           <DataTable
-            headers={["Function", "Example", "Purpose"]}
+            codeColumns={[0, 2]}
+            headers={["Function", "What it does", "Example"]}
             rows={[
-              [<InlineCode>calc()</InlineCode>, <InlineCode>calc(100% - 20px)</InlineCode>, "Math with mixed units"],
-              [<InlineCode>clamp()</InlineCode>, <InlineCode>clamp(1rem, 2.5vw, 2rem)</InlineCode>, "Min/max with preferred value"],
-              [<InlineCode>min()</InlineCode>, <InlineCode>min(100%, 500px)</InlineCode>, "Smaller of two values"],
-              [<InlineCode>max()</InlineCode>, <InlineCode>max(300px, 50%)</InlineCode>, "Larger of two values"],
-              [<InlineCode>var()</InlineCode>, <InlineCode>var(--primary, #4f46e5)</InlineCode>, "Use custom property with fallback"],
-              [<InlineCode>linear-gradient()</InlineCode>, <InlineCode>linear-gradient(135deg, #4f46e5, #7c3aed)</InlineCode>, "Create gradient"],
-              [<InlineCode>rgb() / hsl()</InlineCode>, <InlineCode>rgb(79, 70, 229)</InlineCode>, "Define colors with alpha support"],
-              [<InlineCode>url()</InlineCode>, <InlineCode>url("image.png")</InlineCode>, "Reference external resources"],
-              [<InlineCode>attr()</InlineCode>, <InlineCode>content: attr(data-label)</InlineCode>, "Read HTML attribute value"],
-              [<InlineCode>counter()</InlineCode>, <InlineCode>counter-increment: step</InlineCode>, "Auto-numbering"],
+              ["calc()", "Math with mixed units", "calc(100% - 20px)"],
+              ["min()", "Pick the smaller of the values", "min(100%, 500px)"],
+              ["max()", "Pick the larger of the values", "max(300px, 50%)"],
+              ["clamp()", "Fluid value between a min and max", "clamp(1rem, 2.5vw, 2rem)"],
+              ["minmax()", "Grid track with min and max size", "minmax(200px, 1fr)"],
+              ["var()", "Use a custom property, with fallback", "var(--primary, #4f46e5)"],
+              ["url()", "Reference an external resource", "url('bg.png')"],
+              ["attr()", "Read an HTML attribute as content", "content: attr(data-label)"],
+              ["rgb() / rgba()", "Red-Green-Blue, optional alpha", "rgb(79, 70, 229) / rgba(79, 70, 229, 0.5)"],
+              ["hsl() / hsla()", "Hue-Saturation-Lightness, optional alpha", "hsl(245, 60%, 55%) / hsla(245, 60%, 55%, 0.5)"],
             ]}
           />
         </SectionCard>

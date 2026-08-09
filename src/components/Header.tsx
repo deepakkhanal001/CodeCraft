@@ -30,6 +30,7 @@ export function Header() {
   const { theme, toggle } = useTheme();
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
+  const [prevPathname, setPrevPathname] = useState(pathname);
   const [searchFocused, setSearchFocused] = useState(false);
   const [searchVal, setSearchVal] = useState("");
   const inputRef = useRef<HTMLInputElement>(null);
@@ -94,6 +95,19 @@ export function Header() {
     return () => window.removeEventListener("keydown", onKey);
   }, [menuOpen, searchFocused]);
 
+  useEffect(() => {
+    const onResize = () => {
+      if (window.innerWidth >= 1024) setMenuOpen(false);
+    };
+    window.addEventListener("resize", onResize);
+    return () => window.removeEventListener("resize", onResize);
+  }, []);
+
+  if (pathname !== prevPathname) {
+    setPrevPathname(pathname);
+    setMenuOpen(false);
+  }
+
   return (
     <>
       <a href="#main-content" className="skip-link">
@@ -133,7 +147,7 @@ export function Header() {
           </Link>
 
           <nav
-            className="hidden shrink-0 items-center gap-1 rounded-xl border border-[var(--border)] bg-[var(--surface2)] p-1 sm:flex"
+            className="hidden shrink-0 items-center gap-1 rounded-xl border border-[var(--border)] bg-[var(--surface2)] p-1 lg:flex"
             aria-label="Choose course"
           >
             <Link
@@ -162,7 +176,7 @@ export function Header() {
             </Link>
           </nav>
 
-          <div className="relative ml-auto hidden max-w-[320px] flex-1 sm:block" role="search">
+          <div className="relative ml-auto hidden max-w-[320px] flex-1 lg:block" role="search">
             <Search
               size={15}
               className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-[var(--muted2)] transition-colors duration-200"

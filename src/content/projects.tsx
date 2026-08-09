@@ -298,6 +298,93 @@ export function ProjectsContent() {
           Quick reference guides for the most commonly used CSS properties.
         </LessonLead>
 
+        <SectionCard title="CSS Properties Reference">
+          <p className="text-sm text-[var(--muted)] mb-3">
+            The complete reference across every major CSS category. Type in the
+            search box to filter &mdash; for example, &ldquo;grid&rdquo; shows
+            only grid properties.
+          </p>
+          <DataTable
+            filterable
+            filterPlaceholder="Filter properties or category\u2026"
+            caption="CSS properties reference"
+            codeColumns={[0, 3, 4]}
+            headers={["Property", "Category", "Purpose", "Common values", "Example", "Typical use"]}
+            rows={[
+              ["text-align", "Text", "Horizontal alignment of text", "left, center, right, justify", "text-align: center", "Headings, captions"],
+              ["text-decoration", "Text", "Lines on text", "none, underline, line-through", "text-decoration: underline", "Links"],
+              ["text-transform", "Text", "Change letter case", "none, uppercase, lowercase, capitalize", "text-transform: uppercase", "Nav labels"],
+              ["text-shadow", "Text", "Shadow behind text", "2px 2px 4px rgba(0,0,0,.3)", "text-shadow: 0 2px 4px #000", "Depth on headings"],
+              ["text-overflow", "Text", "How overflowing text is shown", "clip, ellipsis", "text-overflow: ellipsis", "Truncate with ellipsis"],
+              ["white-space", "Text", "How whitespace is handled", "normal, nowrap, pre", "white-space: nowrap", "Prevent wrapping"],
+              ["word-break", "Text", "Where lines break between words", "normal, break-all, keep-all", "word-break: break-word", "Long URLs"],
+              ["letter-spacing", "Text", "Space between letters", "normal, 1px, 0.1em", "letter-spacing: 0.1em", "Uppercase labels"],
+              ["line-height", "Text", "Space between lines", "1.5, 1.6rem, 28px", "line-height: 1.6", "Body text readability"],
+              ["vertical-align", "Text", "Align inline content vertically", "baseline, middle, top", "vertical-align: middle", "Icons next to text"],
+              ["font-family", "Font", "Choose the typeface", 'Georgia, sans-serif, monospace', 'font-family: "Inter", sans-serif', "Brand typography"],
+              ["font-size", "Font", "Text size", "16px, 1rem, 2em", "font-size: clamp(1rem, 2vw, 2rem)", "Headings, body"],
+              ["font-weight", "Font", "Thickness", "normal, bold, 100-900", "font-weight: 800", "Emphasis"],
+              ["font-style", "Font", "Slant", "normal, italic, oblique", "font-style: italic", "Quotes, notes"],
+              ["font", "Font", "Shorthand for the font properties", "italic bold 1.2rem/1.5 Georgia", "font: 700 1rem/1.6 Georgia", "Compact font rules"],
+              ["color", "Color", "Text color", "red, #ff5733, rgb(), hsl()", "color: #2563eb", "All text"],
+              ["opacity", "Color", "Transparency of the element", "0 to 1", "opacity: 0.5", "Faded elements"],
+              ["background-color", "Background", "Fill color", "#fff, rgba(0,0,0,.5)", "background-color: #eef2ff", "Card backgrounds"],
+              ["background-image", "Background", "Image or gradient layer", 'url("img.png"), linear-gradient(...)', "background-image: linear-gradient(135deg, #4f46e5, #7c3aed)", "Heroes, textures"],
+              ["background-size", "Background", "How the image scales", "cover, contain, 100px 50px", "background-size: cover", "Photo heroes"],
+              ["background-position", "Background", "Image placement", "center, top right, 50% 50%", "background-position: center", "Centering artwork"],
+              ["background-repeat", "Background", "Tiling behaviour", "repeat, no-repeat, repeat-x", "background-repeat: no-repeat", "Patterns"],
+              ["background", "Background", "Shorthand for all background parts", "color image repeat position/size", 'background: #eef2ff url("x.png") no-repeat center/cover', "One-line backgrounds"],
+              ["border", "Border", "Width, style and color", "1px solid #4f46e5", "border: 2px solid #e5e7eb", "Outlines, dividers"],
+              ["border-radius", "Border", "Rounds corners", "8px, 50%, 1em 2em", "border-radius: 12px", "Cards, buttons, avatars"],
+              ["outline", "Border", "Focus ring outside the border", "3px solid #4f46e5", "outline: 3px solid #2563eb", "Keyboard focus"],
+              ["box-shadow", "Border", "Shadow around the box", "0 4px 12px rgba(0,0,0,.1)", "box-shadow: 0 10px 30px rgba(37,99,235,.12)", "Elevation, cards"],
+              ["width / height", "Box model", "Element size", "auto, 100px, 50%, minmax()", "width: 320px", "Layout sizing"],
+              ["max-width", "Box model", "Largest width allowed", "none, 60ch, 100%", "max-width: 60ch", "Readable line lengths"],
+              ["min-width", "Box model", "Smallest width allowed", "0, 200px", "min-width: 200px", "Prevent crushing"],
+              ["margin", "Box model", "Space outside the border", "0, 20px auto, 0 10px", "margin: 0 auto", "Center block elements"],
+              ["padding", "Box model", "Space inside the border", "10px, 1rem 2rem", "padding: 20px", "Breathing room in cards"],
+              ["box-sizing", "Box model", "How the width is computed", "content-box, border-box", "box-sizing: border-box", "Predictable sizes"],
+              ["overflow", "Box model", "What happens to overflowing content", "visible, hidden, scroll, auto", "overflow-x: auto", "Scrollable tables"],
+              ["display", "Display", "How the element participates in layout", "block, inline, inline-block, flex, grid, none", "display: flex", "Choose the layout mode"],
+              ["position", "Position", "Positioning mode", "static, relative, absolute, fixed, sticky", "position: sticky; top: 0", "Pinned navbars"],
+              ["top / right / bottom / left", "Position", "Offsets from the reference", "auto, 0, 20px", "top: 16px; left: 0", "Place positioned items"],
+              ["z-index", "Position", "Stacking order", "auto, 0, 10, 100", "z-index: 10", "Overlays above content"],
+              ["flex-direction", "Flexbox", "Main axis direction", "row, column, row-reverse", "flex-direction: column", "Stack or line up items"],
+              ["justify-content", "Flexbox", "Main axis alignment", "center, space-between, flex-start", "justify-content: space-between", "Navbars"],
+              ["align-items", "Flexbox", "Cross axis alignment", "center, stretch, flex-end", "align-items: center", "Vertically center"],
+              ["flex-wrap", "Flexbox", "Allow items to wrap", "nowrap, wrap", "flex-wrap: wrap", "Responsive rows"],
+              ["gap", "Flexbox", "Space between items", "10px, 1rem 2rem", "gap: 12px", "Spacing in flex & grid"],
+              ["flex", "Flexbox", "Item grow/shrink/basis", "1, 1 0 auto, none", "flex: 1", "Equal-width columns"],
+              ["grid-template-columns", "Grid", "Column track sizes", "1fr 2fr, repeat(3, 1fr)", "grid-template-columns: repeat(auto-fit, minmax(240px, 1fr))", "Responsive grids"],
+              ["grid-template-areas", "Grid", "Named layout regions", '"nav" "main"', 'grid-template-areas: "nav main"', "Page scaffolding"],
+              ["grid-column / grid-row", "Grid", "Item placement", "span 2, 1 / 3", "grid-column: span 2", "Feature blocks"],
+              ["place-items", "Grid", "Align items inside their cells", "center, start end", "place-items: center", "Center content"],
+              ["transform", "Transform", "Move, scale, rotate, skew", "translate(), scale(), rotate()", "transform: translateY(-4px)", "Hover lifts, spins"],
+              ["transform-origin", "Transform", "The point transforms happen around", "center, top left, 50% 50%", "transform-origin: left", "Rotating dials"],
+              ["transition", "Transition", "Animate property changes", "property duration easing delay", "transition: transform .2s ease", "Smooth hovers"],
+              ["animation", "Animation", "Keyframe animation shorthand", "name duration easing delay iteration", "animation: bounce 1s ease infinite", "Loading spinners"],
+              ["@keyframes", "Animation", "Define the steps of an animation", "from/to, 0%..100%", "@keyframes spin { to { transform: rotate(360deg) } }", "Custom motion"],
+              ["animation-fill-mode", "Animation", "State before and after the animation", "none, forwards, backwards, both", "animation: fade 1s both", "Keep the final state"],
+              ["@media", "Responsive", "Apply styles by viewport condition", "(min-width: 768px)", "@media (max-width: 640px) { ... }", "Breakpoint layouts"],
+              ["aspect-ratio", "Responsive", "Enforce a width/height ratio", "16 / 9, 1 / 1", "aspect-ratio: 16 / 9", "Video embeds, images"],
+              ["overflow-x / overflow-y", "Overflow", "Horizontal / vertical overflow", "visible, hidden, scroll, auto", "overflow-x: auto", "Wide tables, galleries"],
+              ["list-style", "Lists", "Bullets, numbers, position", "none, disc, decimal inside", "list-style: none", "Nav menus"],
+              ["list-style-type", "Lists", "Marker shape", "disc, circle, square, decimal, none", "list-style-type: none", "Custom lists"],
+              ["border-collapse", "Tables", "Collapse adjacent borders", "collapse, separate", "border-collapse: collapse", "Clean table borders"],
+              ["border-spacing", "Tables", "Gap between separate borders", "0, 2px", "border-spacing: 0", "Spacing in tables"],
+              ["appearance", "Forms", "Reset native widget styling", "auto, none", "appearance: none", "Style checkboxes, selects"],
+              ["accent-color", "Forms", "Color of native form controls", "#2563eb", "accent-color: #2563eb", "Checkbox / radio color"],
+              ["caret-color", "Forms", "Cursor color in inputs", "auto, #2563eb", "caret-color: #2563eb", "Brand input cursor"],
+              ["resize", "Forms", "Allow the user to resize", "none, both, vertical", "resize: vertical", "Textareas"],
+              ["object-fit", "Images", "How an image fits its box", "cover, contain, fill", "object-fit: cover", "Uniform thumbnails"],
+              ["object-position", "Images", "Which part of the image shows", "center, top left", "object-position: center", "Cropped avatars"],
+              ["filter", "Images", "Visual effects on the element", "blur(), grayscale(), brightness()", "filter: grayscale(1)", "Hover effects on photos"],
+              ["--custom-property", "Variables", "Define a reusable value", "any CSS value", "--primary: #2563eb", "Themes, design tokens"],
+              ["var()", "Variables", "Use a custom property", "--name, fallback", "color: var(--primary, #2563eb)", "Reuse tokens"],
+            ]}
+          />
+        </SectionCard>
+
         <SectionCard title="Flexbox Cheat Sheet">
           <div className="grid gap-2 sm:grid-cols-2 text-sm">
             {[
@@ -556,6 +643,13 @@ button { padding: 12px 26px; border: none; border-radius: 10px; background: line
           title="Personal Portfolio"
           description="A complete one-page portfolio with a sticky nav, hero section, projects grid, and footer. Fully responsive with a single media query."
           skills={["Grid", "Flexbox", "Media Queries", "Typography"]}
+          difficulty="Beginner"
+          learn={[
+            "Sticky navigation with flexbox",
+            "Hero grid with clamp() typography",
+            "Responsive card grid (3 \u2192 1 columns)",
+            "Hover transitions and shadows",
+          ]}
           html={`<nav class="nav" id="top">
   <span class="logo">DK<span>.</span></span>
   <ul>
@@ -615,6 +709,13 @@ footer { padding: 22px 6%; text-align: center; color: #9ca3af; font-size: .85rem
           title="Glassmorphism Dashboard"
           description="A modern dark dashboard with glassmorphism stat cards, a CSS bar chart, and animated progress rings."
           skills={["backdrop-filter", "Gradients", "@keyframes", "Grid"]}
+          difficulty="Advanced"
+          learn={[
+            "backdrop-filter with translucent cards",
+            "Keyframe grow animation",
+            "conic-gradient progress ring",
+            "Grid layout with column spans",
+          ]}
           html={`<div class="dashboard">
   <div class="stat card">
     <span class="label">Revenue</span>
@@ -674,6 +775,13 @@ body { font-family: system-ui, sans-serif; padding: 20px; min-height: 100vh; dis
           title="Landing Page"
           description="A complete SaaS landing page with a sticky nav, hero with gradient headline, feature cards, a highlighted pricing table, and a contact form. Every link navigates inside the demo."
           skills={["Sticky Nav", "Grid", "Gradients", "Media Queries"]}
+          difficulty="Intermediate"
+          learn={[
+            "Sticky header with in-page anchors",
+            "Gradient headline text",
+            "Feature cards and featured pricing plan",
+            "Mobile-first media queries",
+          ]}
           html={`<header class="site-header">
   <nav class="nav">
     <a href="#demo-home" class="logo">Nexora<span>.</span></a>
@@ -856,6 +964,13 @@ h2 { font-size: clamp(1.5rem, 3vw, 2rem); }
           title="Product Card"
           description="A mini storefront with a featured strip and a responsive grid of product cards. Each card has an image, rating, price, and an Add to Cart button that toggles to 'Added' using only CSS."
           skills={["Card Layout", "Checkbox Hack", "object-fit", "Auto-fill Grid"]}
+          difficulty="Beginner"
+          learn={[
+            "auto-fill / minmax product grid",
+            "object-fit image thumbnails",
+            "Checkbox hack Add to Cart toggle",
+            "Hover lift with transform and shadow",
+          ]}
           html={`<header class="site-header">
   <nav class="nav">
     <a href="#top" class="brand">Trendly<span>.</span></a>
@@ -1008,6 +1123,13 @@ footer { text-align: center; padding: 32px 24px; color: #94a3b8; font-size: .85r
           title="Pricing Page"
           description="A dedicated pricing site with a monthly/yearly billing toggle, three feature-comparison plans, and an FAQ accordion built entirely with CSS and semantic HTML."
           skills={["Checkbox Hack", ":has()", "details/summary", "Grid"]}
+          difficulty="Intermediate"
+          learn={[
+            "Checkbox billing toggle with :has()",
+            "details/summary FAQ accordion",
+            "Featured plan emphasis",
+            "Price switching without JavaScript",
+          ]}
           html={`<header class="site-header">
   <nav class="nav">
     <a href="#top" class="brand">Pricely<span>.</span></a>
@@ -1149,6 +1271,13 @@ footer { text-align: center; padding: 32px 24px; color: #94a3b8; font-size: .85r
           title="Resume"
           description="A personal resume site with an about profile, a work-experience timeline, animated skill bars, education, and call-to-action buttons — all responsive and easy to read."
           skills={["Timeline Layout", "Skill Bars", "Flexbox", "Typography"]}
+          difficulty="Beginner"
+          learn={[
+            "Profile grid with avatar",
+            "Timeline with pseudo-element dots",
+            "Animated skill bars",
+            "Section header underline accents",
+          ]}
           html={`<header class="site-header">
   <nav class="nav">
     <a href="#top" class="brand">DK<span>.</span></a>
@@ -1283,6 +1412,201 @@ footer { text-align: center; padding: 32px 24px; color: #9ca3af; font-size: .85r
   .profile { grid-template-columns: 1fr; text-align: center; justify-items: center; }
   .chips { justify-content: center; }
   .nav ul { gap: 12px; }
+}`}
+        />
+
+        <DeveloperProject
+          num={7}
+          title="Restaurant Website"
+          description="A welcoming one-page site for a restaurant with a photo hero, a two-column menu, an about blurb, and a visiting-hours section. A clean first full-page build."
+          skills={["Flexbox", "Grid", "Media Queries", "Typography"]}
+          difficulty="Beginner"
+          learn={[
+            "Hero with gradient overlay on an image",
+            "Flexbox navigation bar",
+            "Two-column menu grid (2 \u2192 1 on mobile)",
+            "Contact cards for hours, address, and phone",
+          ]}
+          html={`<header class="site-header">
+  <nav class="nav">
+    <a href="#top" class="brand">Saffron<span>.</span></a>
+    <ul>
+      <li><a href="#top">Home</a></li>
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+<main id="top">
+  <section class="hero">
+    <div class="hero-copy">
+      <span class="eyebrow">Authentic Nepali kitchen</span>
+      <h1>Comfort food, <span class="accent">cooked with love</span></h1>
+      <p>Traditional dishes from Jhapa to Kathmandu, served fresh every day.</p>
+      <a href="#menu" class="btn">View Menu</a>
+    </div>
+  </section>
+
+  <section class="menu" id="menu">
+    <h2>Today&rsquo;s Menu</h2>
+    <div class="grid">
+      <article class="dish">
+        <h3>Dal Bhat <span>$7</span></h3>
+        <p>Rice, lentil soup, seasonal veg and achar.</p>
+      </article>
+      <article class="dish">
+        <h3>Momo <span>$6</span></h3>
+        <p>Steamed dumplings with tomato chutney.</p>
+      </article>
+      <article class="dish">
+        <h3>Thukpa <span>$8</span></h3>
+        <p>Noodle soup with fresh veggies and herbs.</p>
+      </article>
+      <article class="dish">
+        <h3>Sel Roti <span>$4</span></h3>
+        <p>Crispy rice-flour rings, fresh from the pan.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="about" id="about">
+    <h2>About us</h2>
+    <p>We opened in Birtamode with one stove and a family recipe book. Today the menu has grown, but the recipe for a good meal hasn&rsquo;t changed: fresh ingredients, generous portions, and time.</p>
+  </section>
+
+  <section class="contact" id="contact">
+    <h2>Visit us</h2>
+    <div class="info">
+      <div class="block"><h3>Hours</h3><p>Mon&ndash;Sun &middot; 11:00 AM &ndash; 9:00 PM</p></div>
+      <div class="block"><h3>Address</h3><p>Main Road, Birtamode, Jhapa</p></div>
+      <div class="block"><h3>Phone</h3><p>+977 980 000 0000</p></div>
+    </div>
+  </section>
+</main>
+<footer>&copy; 2026 Saffron &middot; Restaurant demo</footer>`}
+          css={`* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: system-ui, sans-serif; color: #292524; background: #fff; }
+.site-header { position: sticky; top: 0; z-index: 10; background: #fff; border-bottom: 1px solid #f5f5f4; }
+.nav { max-width: 1000px; margin: 0 auto; display: flex; align-items: center; gap: 24px; padding: 16px 24px; }
+.brand { font-size: 1.3rem; font-weight: 900; color: #292524; text-decoration: none; }
+.brand span { color: #ea580c; }
+.nav ul { list-style: none; display: flex; gap: 22px; margin: 0 auto; }
+.nav a { color: #78716c; text-decoration: none; font-weight: 600; font-size: .9rem; }
+.nav a:hover { color: #ea580c; }
+.hero { background: linear-gradient(rgba(0,0,0,.55), rgba(0,0,0,.55)), url("https://picsum.photos/seed/food/1200/500") center/cover; color: #fff; text-align: center; padding: 90px 24px; }
+.hero-copy { max-width: 560px; margin: 0 auto; }
+.eyebrow { display: inline-block; font-size: .75rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #fdba74; background: rgba(234,88,12,.25); padding: 6px 14px; border-radius: 999px; }
+.hero h1 { font-size: clamp(2rem, 5vw, 3rem); margin: 16px 0 12px; line-height: 1.15; }
+.accent { color: #fdba74; }
+.hero p { color: #e7e5e4; max-width: 46ch; margin: 0 auto 24px; line-height: 1.6; }
+.btn { display: inline-block; padding: 12px 26px; border-radius: 10px; background: #ea580c; color: #fff; text-decoration: none; font-weight: 800; transition: background .2s, transform .2s; }
+.btn:hover { background: #c2410c; transform: translateY(-2px); }
+.menu { max-width: 1000px; margin: 0 auto; padding: 56px 24px; }
+.menu h2, .about h2, .contact h2 { font-size: clamp(1.5rem, 3vw, 2rem); margin-bottom: 24px; }
+.grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+.dish { background: #fffaf5; border: 1px solid #fed7aa; border-radius: 14px; padding: 20px 22px; }
+.dish h3 { display: flex; justify-content: space-between; gap: 12px; font-size: 1.05rem; }
+.dish h3 span { color: #ea580c; }
+.dish p { color: #78716c; font-size: .9rem; line-height: 1.6; margin-top: 6px; }
+.about { max-width: 1000px; margin: 0 auto; padding: 0 24px 56px; }
+.about p { color: #78716c; line-height: 1.7; max-width: 60ch; }
+.contact { background: #f5f5f4; padding: 56px 24px; }
+.info { max-width: 1000px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.block { background: #fff; border: 1px solid #e7e5e4; border-radius: 14px; padding: 18px 20px; text-align: center; }
+.block h3 { font-size: .8rem; text-transform: uppercase; letter-spacing: .08em; color: #a8a29e; margin-bottom: 6px; }
+.block p { font-weight: 700; }
+footer { text-align: center; padding: 26px 24px; color: #a8a29e; font-size: .85rem; }
+@media (max-width: 640px) {
+  .grid { grid-template-columns: 1fr; }
+  .info { grid-template-columns: 1fr; }
+  .nav ul { gap: 12px; }
+}`}
+        />
+
+        <DeveloperProject
+          num={8}
+          title="Blog Layout"
+          description="A reading-focused blog with a featured post, a responsive article grid, and a sticky author sidebar that reflows below the content on smaller screens. Built with CSS Grid template areas."
+          skills={["Grid Template Areas", "Media Queries", "Typography", "CSS Variables"]}
+          difficulty="Intermediate"
+          learn={[
+            "grid-template-areas page scaffolding",
+            "Sticky sidebar that reflows on mobile",
+            "auto-fit article card grid",
+            "Type scale with clamp()",
+          ]}
+          html={`<header class="site-header">
+  <nav class="nav">
+    <a href="#top" class="brand">Fieldnotes<span>.</span></a>
+    <ul>
+      <li><a href="#top">Home</a></li>
+      <li><a href="#posts">Articles</a></li>
+      <li><a href="#about">About</a></li>
+    </ul>
+  </nav>
+</header>
+<main id="top" class="layout">
+  <div class="content">
+    <section class="featured">
+      <span class="kicker">Featured</span>
+      <h1>Learning CSS Grid, one layout at a time</h1>
+      <p class="meta">Deepak Khanal &middot; Aug 5, 2026 &middot; 6 min read</p>
+      <p>Grid is the tool I reach for whenever a layout has more than one column. Here is the mental model that finally made it click &mdash; and the template-areas pattern I now use for every page.</p>
+    </section>
+
+    <section id="posts">
+      <h2>Latest articles</h2>
+      <div class="articles">
+        <article class="post"><h3>Why box-sizing matters</h3><p>Border-box makes every width predictable.</p></article>
+        <article class="post"><h3>clamp() for fluid type</h3><p>One value instead of a media query.</p></article>
+        <article class="post"><h3>Flexbox vs Grid</h3><p>When one axis wins and when both do.</p></article>
+      </div>
+    </section>
+  </div>
+
+  <aside class="side" id="about">
+    <h2>About the author</h2>
+    <p>I&rsquo;m Deepak, a student documenting what I learn about HTML &amp; CSS. This blog is built entirely with Grid template areas.</p>
+    <div class="tags">
+      <span class="tag">CSS</span><span class="tag">Grid</span><span class="tag">Typography</span>
+    </div>
+  </aside>
+</main>
+<footer>&copy; 2026 Fieldnotes &middot; Blog demo</footer>`}
+          css={`:root { --ink: #1c1917; --muted: #78716c; --accent: #4338ca; --line: #e7e5e4; --bg: #fafaf9; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: system-ui, sans-serif; color: var(--ink); background: var(--bg); }
+.site-header { position: sticky; top: 0; z-index: 10; background: #fff; border-bottom: 1px solid var(--line); }
+.nav { max-width: 1080px; margin: 0 auto; display: flex; align-items: center; gap: 24px; padding: 16px 24px; }
+.brand { font-size: 1.3rem; font-weight: 900; color: var(--ink); text-decoration: none; }
+.brand span { color: var(--accent); }
+.nav ul { list-style: none; display: flex; gap: 22px; margin: 0 auto; }
+.nav a { color: var(--muted); text-decoration: none; font-weight: 600; font-size: .9rem; }
+.nav a:hover { color: var(--accent); }
+.layout { max-width: 1080px; margin: 0 auto; padding: 40px 24px 64px; display: grid; grid-template-columns: 1fr 300px; grid-template-areas: "content side"; gap: 40px; }
+.content { grid-area: content; }
+.side { grid-area: side; }
+.featured { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 32px; }
+.kicker { display: inline-block; font-size: .72rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); background: #eef2ff; padding: 5px 12px; border-radius: 999px; }
+.featured h1 { font-size: clamp(1.7rem, 4vw, 2.4rem); line-height: 1.2; margin: 14px 0 8px; }
+.meta { color: var(--muted); font-size: .85rem; margin-bottom: 14px; }
+.featured p:last-child { color: var(--muted); line-height: 1.7; }
+#posts h2 { margin: 36px 0 18px; font-size: 1.4rem; }
+.articles { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; }
+.post { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 20px; transition: transform .2s, box-shadow .2s; }
+.post:hover { transform: translateY(-3px); box-shadow: 0 12px 28px rgba(28,25,23,.08); }
+.post h3 { font-size: 1.05rem; }
+.post p { color: var(--muted); font-size: .9rem; line-height: 1.6; margin-top: 6px; }
+.side { align-self: start; position: sticky; top: 88px; background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 24px; }
+.side h2 { font-size: 1.1rem; margin-bottom: 10px; }
+.side p { color: var(--muted); font-size: .9rem; line-height: 1.7; }
+.tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.tag { background: #f5f5f4; border: 1px solid var(--line); color: #57534e; font-size: .75rem; font-weight: 700; padding: 5px 10px; border-radius: 999px; }
+footer { text-align: center; padding: 28px 24px; color: var(--muted); font-size: .85rem; }
+@media (max-width: 860px) {
+  .layout { grid-template-columns: 1fr; grid-template-areas: "content" "side"; }
+  .side { position: static; }
 }`}
         />
 
